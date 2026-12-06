@@ -64,6 +64,7 @@ export default function HomePage() {
     category: string;
     description: string;
     tags: string[];
+    liveUrl?: string;
   }>;
   const teamMembers = t.raw('team.members') as Array<{ name: string; role: string }>;
 
@@ -193,11 +194,12 @@ export default function HomePage() {
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))',
                 gap: '2rem',
+                alignItems: 'stretch',
                 marginBottom: '3.5rem',
               }}
             >
               {portfolioItems.map((project, i) => (
-                <ScrollReveal key={project.title} delay={i * 80}>
+                <ScrollReveal key={project.title} delay={i * 80} style={{ height: '100%' }}>
                   <ProjectCard
                     title={project.title}
                     category={project.category}
@@ -206,6 +208,9 @@ export default function HomePage() {
                     icon={i === 0 ? 'HB' : 'SM'}
                     desktopScreenshotSrc={i === 0 ? '/projects/hair-booking.jpg' : '/projects/shine-system.jpg'}
                     mobileScreenshotSrc={i === 0 ? '/projects/hair-booking-phone.jpg' : '/projects/shine-system-phone.jpg'}
+                    fitScreenshots={i === 1 ? 'contain' : 'cover'}
+                    liveUrl={project.liveUrl}
+                    liveLabel={isAm ? 'ፕሮጀክቱን ይመልከቱ' : 'View live project'}
                   />
                 </ScrollReveal>
               ))}

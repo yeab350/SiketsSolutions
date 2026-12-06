@@ -50,6 +50,7 @@ export default function PortfolioPage() {
     category: string;
     description: string;
     tags: string[];
+    liveUrl?: string;
   }>;
 
   return (
@@ -66,9 +67,16 @@ export default function PortfolioPage() {
         {/* Portfolio grid */}
         <section className="section">
           <div className="container-wide">
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '2rem' }}>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))',
+                gap: '2rem',
+                alignItems: 'stretch',
+              }}
+            >
               {projects.map((project, index) => (
-                <ScrollReveal key={project.title} delay={index * 60}>
+                <ScrollReveal key={project.title} delay={index * 60} style={{ height: '100%' }}>
                   <ProjectCard
                     title={project.title}
                     category={project.category}
@@ -77,6 +85,9 @@ export default function PortfolioPage() {
                     icon={projectMarks[index]}
                     desktopScreenshotSrc={projectScreenshots[index]}
                     mobileScreenshotSrc={projectMobileScreenshots[index]}
+                    fitScreenshots={index === 1 ? 'contain' : 'cover'}
+                    liveUrl={project.liveUrl}
+                    liveLabel={isAm ? 'ፕሮጀክቱን ይመልከቱ' : 'View live project'}
                   />
                 </ScrollReveal>
               ))}

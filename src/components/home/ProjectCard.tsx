@@ -1,3 +1,4 @@
+import { ExternalLink } from 'lucide-react';
 import DeviceMockup from './DeviceMockup';
 
 interface ProjectCardProps {
@@ -8,6 +9,9 @@ interface ProjectCardProps {
   icon: string;
   desktopScreenshotSrc?: string;
   mobileScreenshotSrc?: string;
+  fitScreenshots?: 'cover' | 'contain';
+  liveUrl?: string;
+  liveLabel?: string;
 }
 
 export default function ProjectCard({
@@ -18,10 +22,15 @@ export default function ProjectCard({
   icon,
   desktopScreenshotSrc,
   mobileScreenshotSrc,
+  fitScreenshots = 'cover',
+  liveUrl,
+  liveLabel = 'View live project',
 }: ProjectCardProps) {
   return (
-    <div
+    <article
       className="tech-card"
+      tabIndex={0}
+      aria-label={title}
       style={{
         overflow: 'hidden',
         borderRadius: 'var(--radius-xl)',
@@ -60,6 +69,7 @@ export default function ProjectCard({
             ctaLabel={icon}
             desktopScreenshotSrc={desktopScreenshotSrc}
             mobileScreenshotSrc={mobileScreenshotSrc}
+            fitScreenshots={fitScreenshots}
             compact
           />
         </div>
@@ -105,17 +115,36 @@ export default function ProjectCard({
           {desc}
         </p>
 
-        {/* Tech tags */}
-        {tags.length > 0 && (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
-            {tags.map((tag) => (
-              <span key={tag} className="tag">
-                {tag}
-              </span>
-            ))}
+        {/* Bottom-anchored tags & optional live link */}
+        {(tags.length > 0 || liveUrl) && (
+          <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            {tags.length > 0 && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                {tags.map((tag) => (
+                  <span key={tag} className="tag">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {liveUrl && (
+              <div>
+                <a
+                  href={liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline btn-pill"
+                  style={{ fontSize: '0.88rem', padding: '0.55rem 1.15rem' }}
+                >
+                  <span>{liveLabel}</span>
+                  <ExternalLink size={15} aria-hidden="true" />
+                </a>
+              </div>
+            )}
           </div>
         )}
       </div>
-    </div>
+    </article>
   );
 }

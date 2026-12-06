@@ -54,8 +54,9 @@
       {
         "title": "Shine Management System",
         "category": "የአስተዳደር ሲስተም",
-        "description": "ለShine የተገነባ የአስተዳደር ሲስተም።",
-        "tags": ["የአስተዳደር ሲስተም"]
+        "description": "ለ SHINE አዲስ አበባ የተሰራ የሽያጭ ነጥብ (POS) እና የክምችት አስተዳደር ሥርዓት። ሽያጮችን ለመመዝገብ፣ ምርቶችንና ክምችትን ለመቆጣጠር፣ ግዢዎችንና ደንበኞችን ለመከታተል እንዲሁም የሽያጭ ሪፖርቶችን ለማየት ያስችላል፤ በሞባይል ላይ ምቹ በሆነ የድር መተግበሪያ።",
+        "tags": ["Next.js", "Point of Sale", "Inventory", "Sales Reports", "Mobile-friendly"],
+        "nativeReviewNote": "Pending native Amharic speaker review."
       }
     ]
   },
@@ -139,7 +140,7 @@
     "subtitle": "ስለ ቢዝነስዎ ፕሮጀክት ያነጋግሩን — አብረን አስደናቂ ነገር እንገነባለን።",
     "button": "ፕሮጀክትዎን ይጀምሩ"
   },
-  "nativeSpeakerReview": "Review the Amharic project descriptions and interface copy with a native speaker before publication.",
+  "nativeSpeakerReview": "Review the Amharic project descriptions (including Shine Management System) and interface copy with a native speaker before publication.",
   "seo": {
     "siteName": "ስኬት ሶሉሽንስ",
     "defaultTitle": "ስኬት ሶሉሽንስ — ድረ-ገጽ፣ አፕ እና አካባቢያዊ SEO በአዲስ አበባ",

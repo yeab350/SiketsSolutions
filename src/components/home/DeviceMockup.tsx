@@ -9,6 +9,7 @@ interface DeviceMockupProps {
   ctaLabel: string;
   desktopScreenshotSrc?: string;
   mobileScreenshotSrc?: string;
+  fitScreenshots?: 'cover' | 'contain';
   compact?: boolean;
 }
 
@@ -110,6 +111,7 @@ export default function DeviceMockup({
   ctaLabel,
   desktopScreenshotSrc,
   mobileScreenshotSrc,
+  fitScreenshots = 'cover',
   compact = false,
 }: DeviceMockupProps) {
   const navT = useTranslations('nav');
@@ -220,7 +222,14 @@ export default function DeviceMockup({
                   <img
                     src={desktopScreenshotSrc}
                     alt={`${headline} preview`}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center', display: 'block' }}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: fitScreenshots,
+                      objectPosition: fitScreenshots === 'contain' ? 'center center' : 'top center',
+                      display: 'block',
+                      background: fitScreenshots === 'contain' ? '#faf8f5' : undefined,
+                    }}
                   />
                 ) : (
                   /* 2x Resolution Miniature Site (200% size scaled by 0.5 for crisp text) */
@@ -579,7 +588,14 @@ export default function DeviceMockup({
             <img
               src={mobileScreenshotSrc}
               alt={`${headline} mobile preview`}
-              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center', display: 'block' }}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: fitScreenshots,
+                objectPosition: fitScreenshots === 'contain' ? 'center center' : 'top center',
+                display: 'block',
+                background: fitScreenshots === 'contain' ? '#ffffff' : undefined,
+              }}
             />
           ) : (
             /* 2x Resolution Phone Screen */

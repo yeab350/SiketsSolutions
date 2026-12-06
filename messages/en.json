@@ -84,8 +84,8 @@
       {
         "title": "Shine Management System",
         "category": "Management System",
-        "description": "A management system built for Shine.",
-        "tags": []
+        "description": "A point-of-sale and inventory management system built for SHINE Addis Ababa. It lets the team record sales, manage products and stock, track purchases and customers, and view sales reports, all in a mobile-friendly web app.",
+        "tags": ["Next.js", "Point of Sale", "Inventory", "Sales Reports", "Mobile-friendly"]
       }
     ]
   },
