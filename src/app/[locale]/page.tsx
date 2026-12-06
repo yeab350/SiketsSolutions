@@ -8,6 +8,7 @@ import { useTranslations, useLocale } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { Link } from '@/i18n/navigation';
+import { ArrowRight, Compass, PenTool, Code2, Rocket } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -44,13 +45,19 @@ export default function HomePage() {
   const isAm = locale === 'am';
 
   const serviceItems = [
-    { id: 'web-design', key: 'web', icon: '🖥️' },
-    { id: 'app-dev', key: 'app', icon: '📱' },
-    { id: 'gmb', key: 'gmb', icon: '📍' },
-    { id: 'seo', key: 'seo', icon: '📈' },
-    { id: 'analytics', key: 'analytics', icon: '📊' },
-    { id: 'support', key: 'support', icon: '🛠️' },
+    { id: 'web-design', key: 'web' },
+    { id: 'app-dev', key: 'app' },
+    { id: 'gmb', key: 'gmb' },
+    { id: 'seo', key: 'seo' },
+    { id: 'analytics', key: 'analytics' },
+    { id: 'support', key: 'support' },
   ];
+
+  const howWeWorkSteps = t.raw('howWeWork.steps') as Array<{
+    title: string;
+    description: string;
+  }>;
+  const howWeWorkIcons = [Compass, PenTool, Code2, Rocket];
 
   const portfolioItems = t.raw('portfolio.projects') as Array<{
     title: string;
@@ -95,16 +102,75 @@ export default function HomePage() {
               }}
             >
               {serviceItems.map((card, i) => (
-                <ScrollReveal key={card.id} delay={i * 80}>
+                <ScrollReveal key={card.id} delay={i * 70}>
                   <ServiceCard
                     id={card.id}
-                    icon={card.icon}
+                    badge={t(`services.items.${card.key}.badge`)}
                     title={t(`services.items.${card.key}.title`)}
                     description={t(`services.items.${card.key}.description`)}
+                    features={t.raw(`services.items.${card.key}.features`) as string[]}
                     href={`/services#${card.id}`}
                   />
                 </ScrollReveal>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ================================================================
+            HOW WE WORK (4-Step Agency Process)
+        ================================================================ */}
+        <section id="how-we-work" className="section" style={{ background: 'var(--bg-secondary)' }}>
+          <div className="container-wide">
+            <ScrollReveal style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
+              <span className="section-badge">{t('howWeWork.badge')}</span>
+              <h2 className="section-title">{t('howWeWork.title')}</h2>
+              <p className="section-subtitle" style={{ margin: '0 auto' }}>
+                {t('howWeWork.subtitle')}
+              </p>
+            </ScrollReveal>
+
+            <div className="steps-grid-connected">
+              {howWeWorkSteps.map((step, i) => {
+                const Icon = howWeWorkIcons[i] || Compass;
+                return (
+                  <ScrollReveal key={step.title} delay={i * 75} style={{ position: 'relative', zIndex: 1 }}>
+                    <div
+                      className="tech-card"
+                      style={{
+                        padding: '1.85rem',
+                        height: '100%',
+                        borderRadius: 'var(--radius-xl)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '1rem',
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <div className="icon-box">
+                          <Icon size={22} aria-hidden="true" />
+                        </div>
+                        <span
+                          style={{
+                            fontSize: '0.8rem',
+                            fontWeight: 800,
+                            color: 'var(--brand-primary)',
+                            letterSpacing: '0.08em',
+                          }}
+                        >
+                          0{i + 1}
+                        </span>
+                      </div>
+                      <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
+                        {step.title}
+                      </h3>
+                      <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.65, margin: 0 }}>
+                        {step.description}
+                      </p>
+                    </div>
+                  </ScrollReveal>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -138,6 +204,8 @@ export default function HomePage() {
                     desc={project.description}
                     tags={project.tags}
                     icon={i === 0 ? 'HB' : 'SM'}
+                    desktopScreenshotSrc={i === 0 ? '/projects/hair-booking.jpg' : '/projects/shine-system.jpg'}
+                    mobileScreenshotSrc={i === 0 ? '/projects/hair-booking-phone.jpg' : '/projects/shine-system-phone.jpg'}
                   />
                 </ScrollReveal>
               ))}
@@ -146,15 +214,15 @@ export default function HomePage() {
             <div style={{ textAlign: 'center' }}>
               <Link
                 href="/portfolio"
-                className="btn btn-navy"
+                className="btn btn-navy btn-pill"
                 id="view-all-projects"
                 style={{
                   fontSize: '1rem',
-                  padding: '0.95rem 2.5rem',
-                  borderRadius: 'var(--radius-lg)',
+                  padding: '0.95rem 2.25rem',
                 }}
               >
-                {t('portfolio.viewAll')} →
+                <span>{t('portfolio.viewAll')}</span>
+                <ArrowRight size={18} aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -208,11 +276,12 @@ export default function HomePage() {
                   </p>
                   <Link
                     href="/about"
-                    className="btn btn-primary"
+                    className="btn btn-primary btn-pill"
                     id="meet-team-cta"
-                    style={{ borderRadius: 'var(--radius-lg)', padding: '0.85rem 2rem', fontSize: '0.98rem' }}
+                    style={{ padding: '0.85rem 2rem', fontSize: '0.98rem' }}
                   >
-                    {isAm ? 'ቡድናችንን ይወቁ →' : 'Meet the team →'}
+                    <span>{isAm ? 'ቡድናችንን ይወቁ' : 'Meet the team'}</span>
+                    <ArrowRight size={18} aria-hidden="true" />
                   </Link>
                 </div>
 
@@ -259,8 +328,8 @@ export default function HomePage() {
                   <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
                     <span style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
                       {isAm
-                        ? '4 የሶፍትዌር ኢንጂነሪንግ ተማሪዎች · 4 የኮምፒውተር ሳይንስ ተማሪዎች'
-                        : '4 Software Engineering students · 4 Computer Science students'}
+                        ? '4 የሶፍትዌር ኢንጂነሪንግ · 4 የኮምፒውተር ሳይንስ'
+                        : '4 Software Engineering · 4 Computer Science'}
                     </span>
                   </div>
                 </div>
@@ -270,60 +339,80 @@ export default function HomePage() {
         </section>
 
         {/* ================================================================
-            CONTACT CTA BANNER (Full Width Container-Wide)
+            CONTACT CTA BANNER (Navy & Gold Palette)
         ================================================================ */}
         <section id="cta-banner" className="section" style={{ padding: 'clamp(3rem, 5vw, 5rem) 0' }}>
           <div className="container-wide">
             <ScrollReveal>
               <div
                 style={{
-                  background: 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #0284c7 100%)',
+                  background: 'linear-gradient(135deg, #071428 0%, #0F2D6B 65%, #1A3F86 100%)',
+                  border: '1px solid rgba(251, 191, 36, 0.3)',
                   borderRadius: 'var(--radius-2xl)',
                   padding: 'clamp(2.5rem, 5vw, 4.5rem)',
                   textAlign: 'center',
-                  boxShadow: '0 20px 50px -10px rgba(37, 99, 235, 0.4)',
+                  boxShadow: '0 20px 50px -10px rgba(7, 20, 40, 0.35)',
                   position: 'relative',
                   overflow: 'hidden',
                 }}
               >
-                <h2
+                {/* Decorative navy curve & gold swoosh */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 400 320"
+                  fill="none"
+                  preserveAspectRatio="none"
                   style={{
-                    fontSize: 'clamp(2rem, 4.5vw, 3rem)',
-                    fontWeight: '900',
-                    color: '#ffffff',
-                    marginBottom: '1rem',
-                    letterSpacing: '-0.025em',
+                    position: 'absolute',
+                    top: 0,
+                    right: 0,
+                    width: 'clamp(160px, 32vw, 360px)',
+                    height: '100%',
+                    pointerEvents: 'none',
+                    opacity: 0.9,
                   }}
                 >
-                  {t('cta.title')}
-                </h2>
-                <p
-                  style={{
-                    fontSize: '1.15rem',
-                    color: 'rgba(255, 255, 255, 0.92)',
-                    maxWidth: '640px',
-                    margin: '0 auto 2.25rem',
-                    lineHeight: '1.7',
-                  }}
-                >
-                  {t('cta.subtitle')}
-                </p>
-                <Link
-                  href="/contact"
-                  className="btn"
-                  id="cta-banner-btn"
-                  style={{
-                    fontSize: '1.05rem',
-                    padding: '0.95rem 2.5rem',
-                    borderRadius: 'var(--radius-xl)',
-                    background: '#ffffff',
-                    color: '#1d4ed8',
-                    fontWeight: '800',
-                    boxShadow: '0 10px 25px rgba(0, 0, 0, 0.2)',
-                  }}
-                >
-                  {t('cta.button')} →
-                </Link>
+                  <path d="M400 0 C310 75 265 170 120 320 L400 320 Z" fill="#14336B" />
+                  <path d="M400 175 C325 195 270 245 230 320 L400 320 Z" fill="#D97706" opacity="0.85" />
+                  <path d="M400 14 C305 100 235 195 135 320" stroke="#FBBF24" strokeWidth="3" strokeLinecap="round" />
+                </svg>
+
+                <div style={{ position: 'relative', zIndex: 1 }}>
+                  <h2
+                    style={{
+                      fontSize: 'clamp(2rem, 4.5vw, 3rem)',
+                      fontWeight: '900',
+                      color: '#ffffff',
+                      marginBottom: '1rem',
+                      letterSpacing: '-0.025em',
+                    }}
+                  >
+                    {t('cta.title')}
+                  </h2>
+                  <p
+                    style={{
+                      fontSize: '1.15rem',
+                      color: '#E2E8F0',
+                      maxWidth: '640px',
+                      margin: '0 auto 2.25rem',
+                      lineHeight: '1.7',
+                    }}
+                  >
+                    {t('cta.subtitle')}
+                  </p>
+                  <Link
+                    href="/contact"
+                    className="btn btn-primary btn-pill"
+                    id="cta-banner-btn"
+                    style={{
+                      fontSize: '1.05rem',
+                      padding: '0.95rem 2.5rem',
+                    }}
+                  >
+                    <span>{t('cta.button')}</span>
+                    <ArrowRight size={18} aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
             </ScrollReveal>
           </div>

@@ -4,8 +4,10 @@
 import { useState, Suspense, FormEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations, useLocale } from 'next-intl';
+import { CheckCircle2, Loader2, Send, MapPin, Mail } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import PageHero from '@/components/PageHero';
 import ScrollReveal from '@/components/ScrollReveal';
 import { SITE_EMAIL } from '@/lib/site';
 
@@ -72,7 +74,9 @@ function ContactFormFields() {
         border: '1px solid rgba(16,185,129,0.25)',
         borderRadius: '1rem',
       }}>
-        <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>✅</div>
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1rem', color: '#10b981' }}>
+          <CheckCircle2 size={44} aria-hidden="true" />
+        </div>
         <p style={{ fontSize: '1.1rem', fontWeight: '600', color: 'var(--text-primary)' }}>{t('success')}</p>
       </div>
     );
@@ -152,13 +156,19 @@ function ContactFormFields() {
         id="contact-submit"
         type="submit"
         disabled={state === 'sending'}
-        className="btn btn-primary"
+        className="btn btn-primary btn-pill"
         style={{ width: '100%', justifyContent: 'center', fontSize: '1rem', padding: '0.9rem', opacity: state === 'sending' ? 0.7 : 1 }}
       >
         {state === 'sending' ? (
-          <><span style={{ display: 'inline-block', animation: 'blob-float 0.8s ease-in-out infinite' }}>⏳</span> {t('sending')}</>
+          <>
+            <Loader2 size={18} aria-hidden="true" style={{ animation: 'spin 1s linear infinite' }} />
+            <span>{t('sending')}</span>
+          </>
         ) : (
-          <>{t('submit')} ✈️</>
+          <>
+            <span>{t('submit')}</span>
+            <Send size={17} aria-hidden="true" />
+          </>
         )}
       </button>
 
@@ -184,51 +194,68 @@ export default function ContactPage() {
       <Navbar />
       <main id="main-content">
         {/* Hero */}
-        <div className="hero-gradient" style={{ padding: 'clamp(5rem, 10vw, 8rem) 0 clamp(3rem, 6vw, 5rem)' }}>
-          <div className="container-wide" style={{ textAlign: 'center' }}>
-            <span className="section-badge">
-              {isAm ? 'ያግኙን' : 'Get in touch'}
-            </span>
-            <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: '900', color: 'var(--text-primary)', margin: '1rem 0' }}>
-              {t('title')}
-            </h1>
-            <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', maxWidth: '560px', margin: '0 auto' }}>
-              {t('subtitle')}
-            </p>
-          </div>
-        </div>
+        <PageHero
+          badge={isAm ? 'ያግኙን' : 'Get in touch'}
+          title={t('title')}
+          subtitle={t('subtitle')}
+        />
 
         <section className="section">
           <div className="container-wide">
             <div style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
               gap: '3rem',
               alignItems: 'start',
             }}>
               {/* Form */}
               <ScrollReveal>
                 <div className="tech-card" style={{ padding: '2.5rem', borderRadius: 'var(--radius-xl)' }}>
-                  <h2 style={{ fontSize: '1.5rem', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
+                  <h2 style={{ fontSize: '1.5rem', fontWeight: '800', color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
                     {isAm ? 'መልእክት ይላኩልን' : 'Send us a message'}
                   </h2>
-                  <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem', fontSize: '0.9rem' }}>
+                  <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem', fontSize: '1rem' }}>
                     {isAm ? 'በሥራ ቀናት በ24 ሰዓት ውስጥ ምላሽ እንሰጣለን።' : 'We reply within 24 hours on business days.'}
                   </p>
                   <ContactForm />
                 </div>
               </ScrollReveal>
 
-              {/* Sidebar */}
+              {/* Details Card */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                 <ScrollReveal delay={80}>
-                  <div className="tech-card" style={{ padding: '2rem', borderRadius: 'var(--radius-xl)' }}>
-                    <h2 style={{ fontSize: '1.15rem', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '1.5rem' }}>
-                      {t('location.title')}
+                  <div className="tech-card" style={{ padding: '2.25rem', borderRadius: 'var(--radius-xl)', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                    <h2 style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--text-primary)', margin: 0 }}>
+                      {t('channels.title')}
                     </h2>
-                    <p style={{ color: 'var(--text-secondary)', margin: 0 }}>
-                      📍 {t('location.address')}
-                    </p>
+
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                      <div className="icon-box" style={{ width: '44px', height: '44px' }}>
+                        <Mail size={20} aria-hidden="true" />
+                      </div>
+                      <div>
+                        <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                          {t('form.email')}
+                        </div>
+                        <a href={`mailto:${SITE_EMAIL}`} style={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '1rem' }}>
+                          {SITE_EMAIL}
+                        </a>
+                      </div>
+                    </div>
+
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                      <div className="icon-box" style={{ width: '44px', height: '44px' }}>
+                        <MapPin size={20} aria-hidden="true" />
+                      </div>
+                      <div>
+                        <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                          {t('location.title')}
+                        </div>
+                        <p style={{ color: 'var(--text-primary)', margin: 0, fontWeight: 600, fontSize: '1rem' }}>
+                          {t('location.address')}
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 </ScrollReveal>
               </div>

@@ -10,9 +10,12 @@
 import type { Metadata } from 'next';
 import { useTranslations, useLocale } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
+import { HeartHandshake, MessageSquareText, GraduationCap, Building2, Code2, Cpu, MapPin, Users } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import PageHero from '@/components/PageHero';
 import ScrollReveal from '@/components/ScrollReveal';
+import CountUpNumber from '@/components/CountUpNumber';
 import { localeAlternates, siteName } from '@/lib/site';
 
 type Props = { params: Promise<{ locale: string }> };
@@ -95,16 +98,16 @@ function TeamMemberCard({ index }: { index: number }) {
         </h3>
         <p
           style={{
-            fontSize: '0.85rem',
-            color: 'var(--brand-primary, #2563eb)',
-            fontWeight: '600',
+            fontSize: '0.9rem',
+            color: 'var(--brand-primary)',
+            fontWeight: '700',
             marginBottom: '0.75rem',
           }}
         >
           {member.role}
         </p>
         {member.responsibility && (
-          <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: 0 }}>
+          <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: 0 }}>
             {member.responsibility}
           </p>
         )}
@@ -116,41 +119,32 @@ function TeamMemberCard({ index }: { index: number }) {
 function ValuesSection() {
   const t = useTranslations('about');
   const values = t.raw('values') as Array<{ title: string; description: string }>;
-  const icons = ['⭐', '🤝', '💡', '🏘️'];
+  const valueIcons = [HeartHandshake, MessageSquareText, GraduationCap, Building2];
 
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.25rem', marginTop: '3rem' }}>
-      {values.map((value, i) => (
-        <ScrollReveal key={i} delay={i * 80}>
-          <div
-            className="tech-card"
-            style={{
-              padding: '2rem',
-              height: '100%',
-              borderRadius: 'var(--radius-xl)',
-            }}
-          >
+      {values.map((value, i) => {
+        const Icon = valueIcons[i] || HeartHandshake;
+        return (
+          <ScrollReveal key={i} delay={i * 80}>
             <div
+              className="tech-card"
               style={{
-                width: '46px',
-                height: '46px',
-                borderRadius: 'var(--radius-lg)',
-                background: 'rgba(37, 99, 235, 0.08)',
-                border: '1px solid rgba(37, 99, 235, 0.2)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '1.5rem',
-                marginBottom: '1rem',
+                padding: '2rem',
+                height: '100%',
+                borderRadius: 'var(--radius-xl)',
+                textAlign: 'left',
               }}
             >
-              {icons[i]}
+              <div className="icon-box" style={{ marginBottom: '1.15rem' }}>
+                <Icon size={22} aria-hidden="true" />
+              </div>
+              <h3 style={{ fontSize: '1.15rem', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '0.5rem' }}>{value.title}</h3>
+              <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: '1.65', margin: 0 }}>{value.description}</p>
             </div>
-            <h3 style={{ fontSize: '1.05rem', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '0.5rem' }}>{value.title}</h3>
-            <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: '1.7' }}>{value.description}</p>
-          </div>
-        </ScrollReveal>
-      ))}
+          </ScrollReveal>
+        );
+      })}
     </div>
   );
 }
@@ -194,19 +188,11 @@ export default function AboutPage() {
       <Navbar />
       <main id="main-content">
         {/* Hero */}
-        <div className="hero-gradient" style={{ padding: 'clamp(5rem, 10vw, 8rem) 0 clamp(3rem, 6vw, 5rem)' }}>
-          <div className="container-wide" style={{ textAlign: 'center' }}>
-            <span className="section-badge">
-              {isAm ? 'ስለ እኛ' : 'About us'}
-            </span>
-            <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: '900', color: 'var(--text-primary)', margin: '1rem 0' }}>
-              {t('title')}
-            </h1>
-            <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', maxWidth: '560px', margin: '0 auto' }}>
-              {t('subtitle')}
-            </p>
-          </div>
-        </div>
+        <PageHero
+          badge={isAm ? 'ስለ እኛ' : 'About us'}
+          title={t('title')}
+          subtitle={t('subtitle')}
+        />
 
         {/* Story section */}
         <section className="section">
@@ -218,13 +204,13 @@ export default function AboutPage() {
               alignItems: 'center',
             }}>
               <ScrollReveal>
-                <span className="section-badge">{isAm ? 'የእኛ ታሪክ' : 'Our story'}</span>
-                <h2 className="section-title" style={{ marginTop: '1rem' }}>{t('title')}</h2>
-                <p style={{ fontSize: '1rem', color: 'var(--text-primary)', lineHeight: '1.8', fontWeight: '600', marginBottom: '1.25rem' }}>
+                <span className="section-badge">{isAm ? 'ማን ነን' : 'Who we are'}</span>
+                <h2 className="section-title" style={{ marginTop: '0.75rem' }}>{t('whoWeAre')}</h2>
+                <p style={{ fontSize: '1.05rem', color: 'var(--text-primary)', lineHeight: '1.75', fontWeight: '600', marginBottom: '1.25rem' }}>
                   {t('nameMeaning')}
                 </p>
                 {t('story').split('\n\n').map((para, i) => (
-                  <p key={i} style={{ fontSize: '0.97rem', color: 'var(--text-secondary)', lineHeight: '1.8', marginBottom: '1rem' }}>
+                  <p key={i} style={{ fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: '1.75', marginBottom: '1rem' }}>
                     {para}
                   </p>
                 ))}
@@ -235,32 +221,43 @@ export default function AboutPage() {
                 <div
                   className="tech-card"
                   style={{
-                    borderRadius: '1.5rem',
-                    padding: '2.5rem',
+                    borderRadius: 'var(--radius-xl)',
+                    padding: '2.25rem',
                   }}
                 >
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '2rem', color: 'var(--brand-primary, #2563eb)' }}>
+                  <h3 style={{ fontSize: '1.25rem', fontWeight: '800', marginBottom: '1.5rem', color: 'var(--brand-primary)' }}>
                     {isAm ? 'በአሃዞች' : 'By the Numbers'}
                   </h3>
                   {[
-                    { number: '4', label: isAm ? 'የሶፍትዌር ኢንጂነሪንግ' : 'Software Engineering', emoji: '💻' },
-                    { number: '4', label: isAm ? 'የኮምፒውተር ሳይንስ' : 'Computer Science', emoji: '🔬' },
-                    { number: isAm ? 'አዲስ አበባ' : 'Addis Ababa', label: isAm ? 'ዋና መሥሪያ ቤት' : 'HQ Location', emoji: '📍' },
-                  ].map((stat) => (
-                    <div key={stat.label} style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '1rem',
-                      padding: '0.85rem 0',
-                      borderBottom: '1px solid var(--border-color)',
-                    }}>
-                      <span style={{ fontSize: '1.5rem' }}>{stat.emoji}</span>
-                      <div>
-                        <span style={{ fontSize: '1.4rem', fontWeight: '800', color: 'var(--brand-primary, #2563eb)' }}>{stat.number}</span>
-                        <span style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', marginLeft: '0.5rem' }}>{stat.label}</span>
+                    { count: 4, label: isAm ? 'የሶፍትዌር ኢንጂነሪንግ' : 'Software Engineering', Icon: Code2 },
+                    { count: 4, label: isAm ? 'የኮምፒውተር ሳይንስ' : 'Computer Science', Icon: Cpu },
+                    { count: 8, label: isAm ? 'የቡድን አባላት' : 'Team Members', Icon: Users },
+                    { text: isAm ? 'አዲስ አበባ' : 'Addis Ababa', label: isAm ? 'ዋና መሥሪያ ቤት' : 'HQ Location', Icon: MapPin },
+                  ].map((stat, idx, arr) => {
+                    const StatIcon = stat.Icon;
+                    return (
+                      <div
+                        key={stat.label}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '1rem',
+                          padding: '0.9rem 0',
+                          borderBottom: idx < arr.length - 1 ? '1px solid var(--border-color)' : 'none',
+                        }}
+                      >
+                        <div className="icon-box" style={{ width: '44px', height: '44px' }}>
+                          <StatIcon size={20} aria-hidden="true" />
+                        </div>
+                        <div>
+                          <span style={{ fontSize: '1.35rem', fontWeight: '800', color: 'var(--brand-primary)' }}>
+                            {typeof stat.count === 'number' ? <CountUpNumber value={stat.count} /> : stat.text}
+                          </span>
+                          <span style={{ fontSize: '1rem', color: 'var(--text-secondary)', marginLeft: '0.55rem' }}>{stat.label}</span>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </ScrollReveal>
             </div>
@@ -283,7 +280,7 @@ export default function AboutPage() {
                 maxWidth: '720px',
                 margin: '2rem auto',
                 padding: '2rem',
-                borderLeft: '4px solid var(--brand-primary, #2563eb)',
+                borderLeft: '4px solid var(--brand-primary)',
                 background: 'var(--bg-card)',
                 borderRadius: '0 1rem 1rem 0',
                 textAlign: 'left',

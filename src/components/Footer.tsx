@@ -11,6 +11,7 @@
 
 import { Link, useRouter, usePathname } from '@/i18n/navigation';
 import { useLocale, useTranslations } from 'next-intl';
+import { Mail, MapPin } from 'lucide-react';
 import { SITE_EMAIL } from '@/lib/site';
 import Logo from './Logo';
 
@@ -47,23 +48,23 @@ export default function Footer() {
           {/* Brand column */}
           <div>
             <Link href="/" aria-label="Siket Solutions home">
-              <Logo style={{ color: '#ffffff', height: '32px', width: 'auto' }} />
+              <Logo variant="dark" style={{ height: '34px', width: 'auto' }} />
             </Link>
-            <p style={{ color: '#64748b', fontSize: '0.9rem', lineHeight: '1.7', marginTop: '1rem', maxWidth: '240px' }}>
+            <p style={{ color: '#CBD5E1', fontSize: '0.95rem', lineHeight: '1.65', marginTop: '1rem', maxWidth: '260px' }}>
               {t('footer.tagline')}
             </p>
           </div>
 
           {/* Nav links */}
           <div>
-            <h3 style={{ color: '#f1f5f9', fontSize: '0.85rem', fontWeight: '600', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '1.25rem' }}>
+            <h3 style={{ color: '#FBBF24', fontSize: '0.85rem', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '1.25rem' }}>
               {locale === 'am' ? 'ገጾች' : 'Navigation'}
             </h3>
             <nav aria-label="Footer navigation">
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
                 {navLinks.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} style={{ color: '#64748b', fontSize: '0.9rem', transition: 'color 0.2s' }}>
+                    <Link href={link.href} style={{ color: '#CBD5E1', fontSize: '0.95rem', transition: 'color 0.2s' }}>
                       {link.label}
                     </Link>
                   </li>
@@ -74,26 +75,31 @@ export default function Footer() {
 
           {/* Contact info */}
           <div>
-            <h3 style={{ color: '#f1f5f9', fontSize: '0.85rem', fontWeight: '600', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '1.25rem' }}>
+            <h3 style={{ color: '#FBBF24', fontSize: '0.85rem', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '1.25rem' }}>
               {t('contact.channels.title')}
             </h3>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
               {contactEmail && (
                 <li>
-                  <a href={`mailto:${contactEmail}`} style={{ color: '#64748b', fontSize: '0.9rem' }}>
-                    {contactEmail}
+                  <a
+                    href={`mailto:${contactEmail}`}
+                    style={{ color: '#CBD5E1', fontSize: '0.95rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+                  >
+                    <Mail size={16} color="#FBBF24" aria-hidden="true" />
+                    <span>{contactEmail}</span>
                   </a>
                 </li>
               )}
-              <li style={{ color: '#64748b', fontSize: '0.9rem' }}>
-                {locale === 'am' ? '📍 አዲስ አበባ፣ ኢትዮጵያ' : '📍 Addis Ababa, Ethiopia'}
+              <li style={{ color: '#CBD5E1', fontSize: '0.95rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+                <MapPin size={16} color="#FBBF24" aria-hidden="true" />
+                <span>{locale === 'am' ? 'አዲስ አበባ፣ ኢትዮጵያ' : 'Addis Ababa, Ethiopia'}</span>
               </li>
             </ul>
           </div>
 
           {/* Language switcher column */}
           <div>
-            <h3 style={{ color: '#f1f5f9', fontSize: '0.85rem', fontWeight: '600', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '1.25rem' }}>
+            <h3 style={{ color: '#FBBF24', fontSize: '0.85rem', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '1.25rem' }}>
               {t('common.language')}
             </h3>
             <div style={{ display: 'flex', gap: '0.5rem' }}>
@@ -105,16 +111,16 @@ export default function Footer() {
                   style={{
                     padding: '0.5rem 1rem',
                     borderRadius: '0.5rem',
-                    fontSize: '0.85rem',
-                    fontWeight: '600',
-                    background: locale === loc ? 'var(--kd-navy-700)' : 'rgba(255,255,255,0.06)',
-                    color: locale === loc ? '#ffffff' : '#64748b',
-                    border: `1.5px solid ${locale === loc ? 'var(--kd-navy-500)' : 'rgba(255,255,255,0.1)'}`,
+                    fontSize: '0.88rem',
+                    fontWeight: '700',
+                    background: locale === loc ? '#FBBF24' : 'rgba(255,255,255,0.08)',
+                    color: locale === loc ? '#0F2D6B' : '#E2E8F0',
+                    border: `1.5px solid ${locale === loc ? '#FBBF24' : 'rgba(255,255,255,0.18)'}`,
                     cursor: 'pointer',
                     transition: 'all 0.2s',
                   }}
                 >
-                  {loc === 'en' ? '🇬🇧 English' : '🇪🇹 አማርኛ'}
+                  {loc === 'en' ? 'English' : 'አማርኛ'}
                 </button>
               ))}
             </div>
@@ -123,7 +129,7 @@ export default function Footer() {
 
         {/* Divider */}
         <div style={{
-          borderTop: '1px solid rgba(255,255,255,0.08)',
+          borderTop: '1px solid rgba(255,255,255,0.12)',
           paddingTop: '1.5rem',
           display: 'flex',
           flexWrap: 'wrap',
@@ -131,7 +137,7 @@ export default function Footer() {
           justifyContent: 'space-between',
           alignItems: 'center',
         }}>
-          <p style={{ color: '#475569', fontSize: '0.85rem', margin: 0 }}>
+          <p style={{ color: '#94A3B8', fontSize: '0.9rem', margin: 0 }}>
             {t('footer.copyright')}
           </p>
         </div>

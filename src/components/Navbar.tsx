@@ -14,6 +14,8 @@
 import { useState, useEffect } from 'react';
 import { Link, useRouter, usePathname } from '@/i18n/navigation';
 import { useLocale, useTranslations } from 'next-intl';
+import { Sun, Moon, ArrowRight } from 'lucide-react';
+import { m, AnimatePresence } from 'framer-motion';
 import { useTheme } from './ThemeProvider';
 import Logo from './Logo';
 
@@ -73,32 +75,38 @@ export default function Navbar() {
         aria-label="Main navigation"
       >
         <div className="container-wide">
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '72px' }}>
-            {/* Logo */}
-            <Link href="/" aria-label="Siket Solutions — Home">
-              <Logo style={{ color: 'var(--text-primary)', height: '32px', width: 'auto' }} />
+          <div className="navbar-inner">
+            {/* Logo: ~180px wide on desktop, S mark only on very small screens */}
+            <Link href="/" aria-label="Siket Solutions — Home" style={{ display: 'inline-flex', alignItems: 'center', flexShrink: 0 }}>
+              <Logo className="nav-logo-full" style={{ width: '180px', height: 'auto' }} />
+              <Logo className="nav-logo-mark" full={false} style={{ height: '34px', width: 'auto' }} />
             </Link>
 
             {/* Desktop Nav Links */}
             <div className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-              {navLinks.map((link) => (
-                <Link
-                  key={link.id}
-                  id={link.id}
-                  href={link.href}
-                  style={{
-                    padding: '0.5rem 0.85rem',
-                    borderRadius: '0.5rem',
-                    fontSize: '0.9rem',
-                    fontWeight: isActive(link.href) ? '700' : '500',
-                    color: isActive(link.href) ? 'var(--brand-primary, #2563eb)' : 'var(--text-primary)',
-                    transition: 'color 0.2s',
-                    display: 'block',
-                  }}
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {navLinks.map((link) => {
+                const active = isActive(link.href);
+                return (
+                  <Link
+                    key={link.id}
+                    id={link.id}
+                    href={link.href}
+                    className="nav-link-animated"
+                    data-active={active}
+                    style={{
+                      padding: '0.5rem 0.85rem',
+                      borderRadius: '0.5rem',
+                      fontSize: '0.92rem',
+                      fontWeight: active ? '700' : '500',
+                      color: active ? 'var(--brand-primary)' : 'var(--text-primary)',
+                      transition: 'color 0.2s',
+                      display: 'block',
+                    }}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
             </div>
 
             {/* Right side: language + theme + CTA */}
@@ -121,59 +129,84 @@ export default function Navbar() {
                     onClick={() => switchLocale(loc)}
                     aria-pressed={locale === loc}
                     style={{
+                      position: 'relative',
                       padding: '0.35rem 0.85rem',
                       fontSize: '0.8rem',
                       fontWeight: '700',
                       borderRadius: 'var(--radius-full)',
-                      background: locale === loc ? 'linear-gradient(135deg, var(--kd-navy-700), var(--kd-navy-800))' : 'transparent',
+                      background: 'transparent',
                       color: locale === loc ? '#ffffff' : 'var(--text-secondary)',
-                      boxShadow: locale === loc ? '0 2px 8px rgba(0,0,0,0.25)' : 'none',
                       border: 'none',
                       cursor: 'pointer',
-                      transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
+                      transition: 'color 0.2s ease',
+                      zIndex: 1,
                     }}
                   >
+                    {locale === loc && (
+                      <m.span
+                        layoutId="nav-lang-pill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        style={{
+                          position: 'absolute',
+                          inset: 0,
+                          borderRadius: 'var(--radius-full)',
+                          background: 'linear-gradient(135deg, var(--kd-navy-700), var(--kd-navy-800))',
+                          boxShadow: '0 2px 8px rgba(0,0,0,0.22)',
+                          zIndex: -1,
+                        }}
+                      />
+                    )}
                     {loc === 'en' ? 'EN' : 'አማ'}
                   </button>
                 ))}
               </div>
 
-              {/* Theme toggle — Rounded Full Pill */}
+              {/* Theme toggle — Round navy/gold pill */}
               <button
                 id="theme-toggle"
                 onClick={toggleTheme}
                 aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
                 style={{
-                  width: '40px',
-                  height: '40px',
+                  width: '38px',
+                  height: '38px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   borderRadius: 'var(--radius-full)',
-                  background: 'var(--bg-secondary)',
-                  border: '1.5px solid var(--border-color)',
+                  background: theme === 'dark' ? 'rgba(251, 191, 36, 0.14)' : '#0F2D6B',
+                  border: `1.5px solid ${theme === 'dark' ? 'rgba(251, 191, 36, 0.4)' : '#0F2D6B'}`,
                   cursor: 'pointer',
-                  fontSize: '1.1rem',
-                  transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                  color: 'var(--text-primary)',
+                  transition: 'border-color 0.25s ease, transform 0.2s ease, background 0.25s ease',
+                  color: '#FBBF24',
                   boxShadow: 'var(--shadow-sm)',
                 }}
               >
-                {theme === 'dark' ? '☀️' : '🌙'}
+                <AnimatePresence mode="wait" initial={false}>
+                  <m.span
+                    key={theme}
+                    initial={{ rotate: -30, opacity: 0, scale: 0.75 }}
+                    animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                    exit={{ rotate: 30, opacity: 0, scale: 0.75 }}
+                    transition={{ duration: 0.18 }}
+                    style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+                  >
+                    {theme === 'dark' ? <Moon size={17} aria-hidden="true" /> : <Sun size={17} aria-hidden="true" />}
+                  </m.span>
+                </AnimatePresence>
               </button>
 
-              {/* CTA Button — desktop only with Rounded-Lg */}
+              {/* CTA Button — Gold pill with arrow */}
               <Link
                 href="/contact"
                 id="nav-cta"
-                className="btn btn-primary"
+                className="btn btn-primary btn-pill"
                 style={{
-                  padding: '0.6rem 1.35rem',
+                  padding: '0.58rem 1.3rem',
                   fontSize: '0.88rem',
-                  borderRadius: 'var(--radius-lg)',
                 }}
               >
-                {t('getStarted')}
+                <span>{t('getStarted')}</span>
+                <ArrowRight size={15} aria-hidden="true" />
               </Link>
 
               {/* Mobile hamburger */}
@@ -237,10 +270,10 @@ export default function Navbar() {
                 padding: '1rem 1.25rem',
                 fontSize: '1.15rem',
                 fontWeight: isActive(link.href) ? '700' : '500',
-                color: isActive(link.href) ? 'var(--brand-primary, #2563eb)' : 'var(--text-primary)',
+                color: isActive(link.href) ? 'var(--brand-primary)' : 'var(--text-primary)',
                 borderRadius: '0.75rem',
                 background: isActive(link.href) ? 'var(--bg-secondary)' : 'transparent',
-                borderLeft: isActive(link.href) ? '3px solid var(--brand-primary, #2563eb)' : '3px solid transparent',
+                borderLeft: isActive(link.href) ? '3px solid var(--brand-primary)' : '3px solid transparent',
                 animation: `fade-up 0.4s ease-out ${idx * 0.05}s both`,
               }}
             >
@@ -263,6 +296,12 @@ export default function Navbar() {
 
       {/* Responsive styles */}
       <style>{`
+        .nav-logo-mark { display: none !important; }
+        .nav-logo-full { display: inline-flex !important; }
+        @media (max-width: 419px) {
+          .nav-logo-full { display: none !important; }
+          .nav-logo-mark { display: inline-flex !important; }
+        }
         @media (min-width: 768px) {
           .desktop-nav { display: flex !important; }
           .mobile-hamburger { display: none !important; }

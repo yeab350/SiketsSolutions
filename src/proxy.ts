@@ -18,6 +18,6 @@ export const config = {
   matcher: [
     '/',
     '/(am|en)/:path*',
-    '/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)',
+    '/((?!api|_next/static|_next/image|favicon.ico|icon|apple-icon|opengraph-image|twitter-image|manifest\\.webmanifest|robots\\.txt|sitemap\\.xml|.*\\..*).*)',
   ],
 };

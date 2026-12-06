@@ -3,8 +3,10 @@ import type { Metadata } from 'next';
 import { useTranslations, useLocale } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { ArrowRight } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import PageHero from '@/components/PageHero';
 import ScrollReveal from '@/components/ScrollReveal';
 import ProjectCard from '@/components/home/ProjectCard';
 import { localeAlternates, siteName } from '@/lib/site';
@@ -36,6 +38,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const projectMarks = ['HB', 'SM'];
+const projectScreenshots = ['/projects/hair-booking.jpg', '/projects/shine-system.jpg'];
+const projectMobileScreenshots = ['/projects/hair-booking-phone.jpg', '/projects/shine-system-phone.jpg'];
 
 export default function PortfolioPage() {
   const t = useTranslations('portfolio');
@@ -53,19 +57,11 @@ export default function PortfolioPage() {
       <Navbar />
       <main id="main-content">
         {/* Hero header */}
-        <div className="hero-gradient" style={{ padding: 'clamp(5rem, 10vw, 8rem) 0 clamp(3rem, 6vw, 5rem)' }}>
-          <div className="container-wide" style={{ textAlign: 'center' }}>
-            <span className="section-badge">
-              {isAm ? 'ሥራዎቻችን' : 'Portfolio'}
-            </span>
-            <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: '900', color: 'var(--text-primary)', margin: '1rem 0' }}>
-              {t('title')}
-            </h1>
-            <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', maxWidth: '560px', margin: '0 auto' }}>
-              {t('subtitle')}
-            </p>
-          </div>
-        </div>
+        <PageHero
+          badge={isAm ? 'ሥራዎቻችን' : 'Portfolio'}
+          title={t('title')}
+          subtitle={t('subtitle')}
+        />
 
         {/* Portfolio grid */}
         <section className="section">
@@ -79,6 +75,8 @@ export default function PortfolioPage() {
                     desc={project.description}
                     tags={project.tags}
                     icon={projectMarks[index]}
+                    desktopScreenshotSrc={projectScreenshots[index]}
+                    mobileScreenshotSrc={projectMobileScreenshots[index]}
                   />
                 </ScrollReveal>
               ))}
@@ -94,8 +92,9 @@ export default function PortfolioPage() {
               <p className="section-subtitle" style={{ margin: '0 auto 2rem' }}>
                 {isAm ? 'አብረን ምርጥ ነገር እንገንባ።' : "Let's build something great together."}
               </p>
-              <Link href="/contact" className="btn btn-primary" id="portfolio-cta">
-                {isAm ? 'ፕሮጀክትዎን ይጀምሩ →' : 'Start your project →'}
+              <Link href="/contact" className="btn btn-primary btn-pill" id="portfolio-cta">
+                <span>{isAm ? 'ፕሮጀክትዎን ይጀምሩ' : 'Start your project'}</span>
+                <ArrowRight size={18} aria-hidden="true" />
               </Link>
             </ScrollReveal>
           </div>

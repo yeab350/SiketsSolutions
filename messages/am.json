@@ -8,29 +8,41 @@
     "getStarted": "ጀምር"
   },
   "hero": {
+    "location": "አዲስ አበባ፣ ኢትዮጵያ",
     "tagline1": "ስኬትዎ፣ በዲጂታል የተገነባ።",
     "tagline2": "ስኬት፣ በአዲስ አበባ የተገነባ።",
     "tagline3": "የአካባቢ ቢዝነሶች በመስመር ላይ እንዲሳኩ እንረዳለን።",
     "tagline": "ስኬትዎ፣ በዲጂታል የተገነባ።",
-    "subtitle": "ስኬት ሶሉሽንስ በአዲስ አበባ ላሉ ቢዝነሶች ድረ-ገጽ፣ ድር እና ሞባይል አፕ፣ የGoogle Business Profile አስተዳደር፣ አካባቢያዊ SEO፣ ትንታኔ እና ቀጣይ ድጋፍ ይሰጣል።",
-    "cta1": "አገልግሎቶቻችንን ይመልከቱ",
-    "cta2": "ያነጋግሩን"
+    "headlinePrefix": "ስኬትዎ፣ በዲጂታል",
+    "headlineHighlight": "የተገነባ።",
+    "subtitle": "ድረ-ገጾች፣ የድርና የሞባይል አፕሊኬሽኖች፣ የGoogle Business Profile ዝግጅትና አስተዳደር፣ ከአካባቢያዊ SEO እና ትንታኔ ጋር።",
+    "cta1": "ጀምር",
+    "cta2": "ተጨማሪ ይወቁ",
+    "mockupHeadline": "ቢዝነስዎን በመስመር ላይ ያሳድጉ",
+    "mockupSubtext": "በአዲስ አበባ የተገነቡ ድረ-ገጾች፣ አፕሊኬሽኖች እና የአካባቢ ታይነት።",
+    "mockupCta": "ጀምር",
+    "strip": {
+      "web": "ድረ-ገጽ ልማት",
+      "mobile": "ሞባይል አፕሊኬሽኖች",
+      "gmb": "Google Business Profile",
+      "seo": "አካባቢያዊ SEO እና ትንታኔ"
+    }
   },
   "services": {
     "title": "የምናቀርባቸው አገልግሎቶች",
     "subtitle": "ለቢዝነስዎ ዕድገት የሚያስፈልጉ ዲጂታል መፍትሄዎች።",
     "items": {
-      "web": {"title": "ድረ-ገጽ ዲዛይን እና ልማት", "description": "ፈጣን፣ ውብ እና ለሞባይል የተመቻቹ ድረ-ገጾችን ለቢዝነስዎ እንገነባለን።", "features": ["ብጁ ዲዛይን", "ለሞባይል የተመቻቸ", "ለፍለጋ ሞተሮች የተዘጋጀ"]},
-      "app": {"title": "የድር እና ሞባይል አፕሊኬሽን ልማት", "description": "ቢዝነስዎ የሚፈልገውን የድር ወይም የሞባይል መተግበሪያ እንገነባለን።", "features": ["የድር መተግበሪያዎች", "የAndroid እና iOS መተግበሪያዎች", "የጀርባ አገልግሎቶች"]},
-      "gmb": {"title": "Google Business Profile ዝግጅት እና አስተዳደር", "description": "በGoogle Maps እና በፍለጋ ውጤቶች ላይ የቢዝነስዎን መገለጫ እንዲታይ እናግዛለን።", "features": ["የመገለጫ ዝግጅት", "የመረጃ ማሻሻያ", "የግምገማ አስተዳደር"]},
-      "seo": {"title": "አካባቢያዊ SEO", "description": "የአካባቢ ፍለጋ ውጤቶች ላይ የቢዝነስዎን መታየት እናሻሽላለን።", "features": ["የቁልፍ ቃላት ጥናት", "የገጽ ይዘት ማሻሻያ", "የGoogle Business ማሻሻያ"]},
-      "analytics": {"title": "ትንታኔ እና ሪፖርት", "description": "የድረ-ገጽ እና የዲጂታል መገኘት አፈጻጸምን ለመረዳት ግልጽ ሪፖርቶችን እናቀርባለን።", "features": ["የትንታኔ ዝግጅት", "የአፈጻጸም ክትትል", "ወቅታዊ ሪፖርት"]},
-      "support": {"title": "ጥገና እና ድጋፍ", "description": "ድረ-ገጽዎን እና መተግበሪያዎችዎን እንዲዘመኑ እና እንዲሰሩ እንደግፋለን።", "features": ["የደህንነት ዝማኔዎች", "የይዘት ማስተካከያ", "ቀጣይ ድጋፍ"]}
+      "web": {"badge": "ድረ-ገጾች", "title": "ድረ-ገጽ ዲዛይን እና ልማት", "description": "ፈጣን፣ ውብ እና ለሞባይል የተመቻቹ ድረ-ገጾችን ለቢዝነስዎ እንገነባለን።", "features": ["ብጁ ዲዛይን", "ለሞባይል የተመቻቸ", "ለፍለጋ ሞተሮች የተዘጋጀ"]},
+      "app": {"badge": "ድር እና ሞባይል አፕ", "title": "የድር እና ሞባይል አፕሊኬሽን ልማት", "description": "ቢዝነስዎ የሚፈልገውን የድር ወይም የሞባይል መተግበሪያ እንገነባለን።", "features": ["የድር መተግበሪያዎች", "የAndroid እና iOS መተግበሪያዎች", "የጀርባ አገልግሎቶች"]},
+      "gmb": {"badge": "GOOGLE BUSINESS PROFILE", "title": "Google Business Profile ዝግጅት እና አስተዳደር", "description": "በGoogle Maps እና በፍለጋ ውጤቶች ላይ የቢዝነስዎን መገለጫ እንዲታይ እናግዛለን።", "features": ["የመገለጫ ዝግጅት", "የመረጃ ማሻሻያ", "የግምገማ አስተዳደር"]},
+      "seo": {"badge": "አካባቢያዊ SEO", "title": "አካባቢያዊ SEO", "description": "የአካባቢ ፍለጋ ውጤቶች ላይ የቢዝነስዎን መታየት እናሻሽላለን።", "features": ["የቁልፍ ቃላት ጥናት", "የገጽ ይዘት ማሻሻያ", "የGoogle Business ማሻሻያ"]},
+      "analytics": {"badge": "ትንታኔ እና ሪፖርት", "title": "ትንታኔ እና ሪፖርት", "description": "የድረ-ገጽ እና የዲጂታል መገኘት አፈጻጸምን ለመረዳት ግልጽ ሪፖርቶችን እናቀርባለን።", "features": ["የትንታኔ ዝግጅት", "የአፈጻጸም ክትትል", "ወቅታዊ ሪፖርት"]},
+      "support": {"badge": "ጥገና እና ድጋፍ", "title": "ጥገና እና ድጋፍ", "description": "ድረ-ገጽዎን እና መተግበሪያዎችዎን እንዲዘመኑ እና እንዲሰሩ እንደግፋለን።", "features": ["የደህንነት ዝማኔዎች", "የይዘት ማስተካከያ", "ቀጣይ ድጋፍ"]}
     }
   },
   "portfolio": {
     "title": "ሥራዎቻችን",
-    "subtitle": "በስኬት ሶሉሽንስ መስራች ቡድን የተገነቡ ፕሮጀክቶች።",
+    "subtitle": "በስኬት ሶሉሽንስ ቡድን የተገነቡ ፕሮጀክቶች።",
     "viewAll": "ሁሉንም ሥራዎቻችን ይመልከቱ",
     "projects": [
       {
@@ -48,29 +60,53 @@
     ]
   },
   "team": {
-    "title": "መስራቾቹን ይወቁ",
-    "subtitle": "በአዲስ አበባ የሚገኙ፤ 4 የሶፍትዌር ኢንጂነሪንግ ተማሪዎች እና 4 የኮምፒውተር ሳይንስ ተማሪዎች።",
+    "title": "ቡድናችንን ይወቁ",
+    "subtitle": "በአዲስ አበባ የሚገኙ፤ 4 የሶፍትዌር ኢንጂነሪንግ እና 4 የኮምፒውተር ሳይንስ ባለሙያዎች።",
     "members": [
-      {"name": "Hasset Meseret", "role": "Co-founder", "responsibility": "Project Manager"},
-      {"name": "Arsema Ketema", "role": "Co-founder"},
-      {"name": "Fasika Lema", "role": "Co-founder", "responsibility": "Technical Lead"},
-      {"name": "Noah Samuel", "role": "Co-founder"},
-      {"name": "Redeat Ephrem", "role": "Co-founder", "responsibility": "Business Lead"},
-      {"name": "Fenet Desta", "role": "Co-founder"},
-      {"name": "Yeab Tsegaye", "role": "Co-founder", "responsibility": "Finance Manager"},
-      {"name": "Stefan Stefanian", "role": "Co-founder"}
+      {"name": "Hasset Meseret", "role": "የቡድን አባል", "responsibility": "Project Manager"},
+      {"name": "Arsema Ketema", "role": "የቡድን አባል"},
+      {"name": "Fasika Lema", "role": "የቡድን አባል", "responsibility": "Technical Lead"},
+      {"name": "Noah Samuel", "role": "የቡድን አባል"},
+      {"name": "Redeat Ephrem", "role": "የቡድን አባል", "responsibility": "Business Lead"},
+      {"name": "Fenet Desta", "role": "የቡድን አባል"},
+      {"name": "Yeab Tsegaye", "role": "የቡድን አባል", "responsibility": "Finance Manager"},
+      {"name": "Stefan Stefanian", "role": "የቡድን አባል"}
+    ]
+  },
+  "howWeWork": {
+    "badge": "የሥራ ሂደታችን",
+    "title": "እንዴት እንሠራለን",
+    "subtitle": "ከመጀመሪያው ውይይት እስከ ማስጀመር እና ቀጣይ ድጋፍ ድረስ ግልጽ የሆነ ሂደት።",
+    "steps": [
+      {
+        "title": "ማወቅ",
+        "description": "ግቦችዎን እናዳምጣለን፣ ቢዝነስዎን እንረዳለን፣ ግልጽ የፕሮጀክት ወሰንም እንስማማለን።"
+      },
+      {
+        "title": "ዲዛይን",
+        "description": "መዋቅሩን እናቅዳለን፤ በእንግሊዝኛ እና በአማርኛ ንጹህ እና ለሁሉም የሚመች ገጽታ እንነድፋለን።"
+      },
+      {
+        "title": "ግንባታ",
+        "description": "በዘመናዊ መሳሪያዎች ፈጣን እና ለሞባይል የተመቻቹ ድረ-ገጾችንና መተግበሪያዎችን እንገነባለን።"
+      },
+      {
+        "title": "ማስጀመር እና ድጋፍ",
+        "description": "ፕሮጀክቱን እናስጀምራለን፣ ትንታኔ እና Google Business Profile እናዘጋጃለን፣ ከዚያም በኋላ እንደግፋለን።"
+      }
     ]
   },
   "about": {
     "title": "ታሪካችን",
-    "subtitle": "«ስኬት» በአማርኛ መሳካት ማለት ነው።",
+    "whoWeAre": "ማን ነን",
+    "subtitle": "በአዲስ አበባ በስምንት የHiLCoE ባለሙያዎች የተቋቋመ ቡድን።",
     "nameMeaning": "«ስኬት» በአማርኛ መሳካት ማለት ነው። ስኬት ሶሉሽንስ የአዲስ አበባ ቢዝነሶች በመስመር ላይ እንዲሳኩ ለመርዳት ተቋቁሟል — በድረ-ገጽ፣ በአፕ፣ በGoogle Business Profile፣ በአካባቢያዊ SEO፣ በግልጽ ሪፖርት እና ከማስጀመር በኋላ በሚቀጥል ድጋፍ።",
-    "story": "ስኬት ሶሉሽንስ በአዲስ አበባ በHiLCoE የሚማሩ 8 ተማሪዎች የመሰረቱት ነው፤ 4ቱ የሶፍትዌር ኢንጂነሪንግ፣ 4ቱ ደግሞ የኮምፒውተር ሳይንስ ያጠናሉ።\n\n«ስኬት» በአማርኛ መሳካት ማለት ነው። መስራች ቡድናችን የአካባቢ ቢዝነሶች በመስመር ላይ እንዲያድጉ የሚያግዙ ዲጂታል አገልግሎቶችን እየገነባ ነው።\n\nአገልግሎቶቻችን የድረ-ገጽ ዲዛይንና ልማት፣ የድርና ሞባይል መተግበሪያዎች፣ Google Business Profile ዝግጅትና አስተዳደር፣ አካባቢያዊ SEO፣ ትንታኔና ሪፖርት፣ ጥገናና ድጋፍ ያካትታሉ።",
+    "story": "ስኬት ሶሉሽንስ በአዲስ አበባ የሚገኝ በስምንት የHiLCoE ገንቢዎች የተቋቋመ ቡድን ነው፤ 4ቱ የሶፍትዌር ኢንጂነሪንግ፣ 4ቱ ደግሞ የኮምፒውተር ሳይንስ ባለሙያዎች ናቸው።\n\nቡድናችን የአካባቢ ቢዝነሶች በመስመር ላይ እንዲያድጉ የሚያግዙ ዲጂታል አገልግሎቶችን እየገነባ ነው።\n\nአገልግሎቶቻችን የድረ-ገጽ ዲዛይንና ልማት፣ የድርና ሞባይል መተግበሪያዎች፣ Google Business Profile ዝግጅትና አስተዳደር፣ አካባቢያዊ SEO፣ ትንታኔና ሪፖርት፣ ጥገናና ድጋፍ ያካትታሉ።",
     "mission": "የአካባቢ ቢዝነሶች በመስመር ላይ እንዲሳኩ ተግባራዊ ዲጂታል አገልግሎቶችን መስጠት።",
     "values": [
       {"title": "ጥንቃቄ", "description": "ከእያንዳንዱ ፕሮጀክት ጀርባ ላሉ ሰዎችና ፍላጎቶች ትኩረት እንሰጣለን።"},
       {"title": "ግልጽነት", "description": "የፕሮጀክት ወሰንንና ገደቦችን በግልጽ እናወራለን።"},
-      {"title": "መማር", "description": "ተማሪዎች እንደመሆናችን በትምህርትና በፕሮጀክት ሥራ ክህሎታችንን እናዳብራለን።"},
+      {"title": "መማር", "description": "በቀጣይ ምርምርና በተግባራዊ የፕሮጀክት ሥራ ክህሎታችንን እናዳብራለን።"},
       {"title": "ማህበረሰብ", "description": "በአዲስ አበባ የሚገኙ ሲሆን የአካባቢ ቢዝነሶችን ለመደገፍ እንፈልጋለን።"}
     ]
   },
@@ -112,7 +148,7 @@
     "homeTitle": "ስኬት ሶሉሽንስ — ድረ-ገጽ፣ አፕ እና Google Business | አዲስ አበባ",
     "servicesDescription": "የድረ-ገጽ ዲዛይን፣ ድር እና ሞባይል አፕ፣ የGoogle Business Profile አስተዳደር፣ አካባቢያዊ SEO፣ ትንታኔ እና ጥገና ከስኬት ሶሉሽንስ፣ አዲስ አበባ።",
     "portfolioDescription": "በሁለት ቋንቋ የተዘጋጀውን የፀጉር ቀጠሮ ማስያዣ ድረ-ገጽ አብነትና ለShine የተገነባውን የአስተዳደር ሲስተም ይመልከቱ።",
-    "aboutDescription": "ስኬት በአማርኛ መሳካት ማለት ነው። ስኬት ሶሉሽንስ በአዲስ አበባ በስምንት የHiLCoE ተማሪዎች የተመሰረተ ሲሆን የአካባቢ ቢዝነሶች በመስመር ላይ እንዲሳኩ ይረዳል።",
+    "aboutDescription": "ስኬት በአማርኛ መሳካት ማለት ነው። ስኬት ሶሉሽንስ በአዲስ አበባ በስምንት የሶፍትዌር ኢንጂነሪንግና ኮምፒውተር ሳይንስ ገንቢዎች የተቋቋመ ሲሆን የአካባቢ ቢዝነሶች በመስመር ላይ እንዲሳኩ ይረዳል።",
     "contactDescription": "ስለ ድረ-ገጽ፣ አፕ፣ Google Business Profile፣ አካባቢያዊ SEO ወይም ቀጣይ ድጋፍ በአዲስ አበባ የስኬት ሶሉሽንስን ቡድን ያነጋግሩ።"
   },
   "common": {

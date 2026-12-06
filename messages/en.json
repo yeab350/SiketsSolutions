@@ -8,53 +8,71 @@
     "getStarted": "Get Started"
   },
   "hero": {
+    "location": "Addis Ababa, Ethiopia",
     "tagline1": "Your success, built digitally.",
     "tagline2": "Success, engineered in Addis Ababa.",
     "tagline3": "Local businesses succeed online with Siket.",
     "tagline": "Your success, built digitally.",
-    "subtitle": "Siket Solutions helps Addis Ababa businesses succeed online with websites, web and mobile apps, Google Business Profiles, local SEO, analytics, and support.",
-    "cta1": "See Our Services",
-    "cta2": "Talk to Us"
+    "headlinePrefix": "Your success, built",
+    "headlineHighlight": "digitally.",
+    "subtitle": "Websites, web and mobile apps, Google Business Profile setup and management, with local SEO and analytics.",
+    "cta1": "Get Started",
+    "cta2": "Learn More",
+    "mockupHeadline": "Grow Your Business Online",
+    "mockupSubtext": "Websites, apps, and local visibility built in Addis Ababa.",
+    "mockupCta": "Get Started",
+    "strip": {
+      "web": "Web Development",
+      "mobile": "Mobile Apps",
+      "gmb": "Google Business Profile",
+      "seo": "Local SEO & Analytics"
+    }
   },
   "services": {
     "title": "What We Build",
     "subtitle": "Digital services for local businesses, from websites and apps to ongoing support.",
     "items": {
       "web": {
+        "badge": "WEBSITES",
         "title": "Website Design & Development",
         "description": "We design and develop websites for local businesses, with project scope agreed together before work begins.",
-        "features": ["Website design", "Responsive development", "Search-ready structure"]
+        "features": ["Custom website design", "Mobile-first responsive layout", "Search-ready structure"]
       },
       "app": {
+        "badge": "WEB + MOBILE APPS",
         "title": "Web & Mobile App Development",
         "description": "We build web and mobile applications based on the needs and scope agreed for each project.",
         "features": ["Web applications", "Mobile applications", "Project-specific development"]
       },
       "gmb": {
+        "badge": "GOOGLE BUSINESS PROFILE",
         "title": "Google Business Profile Setup & Management",
         "description": "We help businesses set up and manage their Google Business Profile with accurate business information.",
         "features": ["Profile setup", "Business information updates", "Ongoing profile management"]
       },
       "seo": {
+        "badge": "LOCAL SEO",
         "title": "Local SEO & Analytics",
         "description": "We improve local search information and provide analytics and reporting for your digital presence.",
         "features": ["Local search review", "On-page improvements", "Performance reporting"]
       },
       "analytics": {
+        "badge": "ANALYTICS & REPORTING",
         "title": "Analytics & Reporting",
         "description": "We help set up analytics and prepare reports to make website activity easier to understand.",
-        "features": ["Analytics setup", "Website activity reporting", "Findings and recommendations"]
+        "features": ["Analytics setup", "Website activity reporting", "Findings & recommendations"]
       },
       "support": {
+        "badge": "MAINTENANCE & SUPPORT",
         "title": "Maintenance & Support",
         "description": "We provide maintenance and support for websites and applications after launch.",
-        "features": ["Updates", "Content changes", "Ongoing support"]
+        "features": ["Software updates", "Content changes", "Ongoing technical support"]
       }
     }
   },
   "portfolio": {
     "title": "Selected Projects",
-    "subtitle": "Projects built by the Siket Solutions founding team.",
+    "subtitle": "Projects built by the Siket Solutions team.",
     "viewAll": "View All Projects",
     "projects": [
       {
@@ -72,29 +90,53 @@
     ]
   },
   "team": {
-    "title": "Meet the Founders",
-    "subtitle": "Based in Addis Ababa: 4 Software Engineering students and 4 Computer Science students.",
+    "title": "Meet the Team",
+    "subtitle": "Based in Addis Ababa: 4 Software Engineering and 4 Computer Science specialists.",
     "members": [
-      {"name": "Hasset Meseret", "role": "Co-founder", "responsibility": "Project Manager"},
-      {"name": "Arsema Ketema", "role": "Co-founder"},
-      {"name": "Fasika Lema", "role": "Co-founder", "responsibility": "Technical Lead"},
-      {"name": "Noah Samuel", "role": "Co-founder"},
-      {"name": "Redeat Ephrem", "role": "Co-founder", "responsibility": "Business Lead"},
-      {"name": "Fenet Desta", "role": "Co-founder"},
-      {"name": "Yeab Tsegaye", "role": "Co-founder", "responsibility": "Finance Manager"},
-      {"name": "Stefan Stefanian", "role": "Co-founder"}
+      {"name": "Hasset Meseret", "role": "Team Member", "responsibility": "Project Manager"},
+      {"name": "Arsema Ketema", "role": "Team Member"},
+      {"name": "Fasika Lema", "role": "Team Member", "responsibility": "Technical Lead"},
+      {"name": "Noah Samuel", "role": "Team Member"},
+      {"name": "Redeat Ephrem", "role": "Team Member", "responsibility": "Business Lead"},
+      {"name": "Fenet Desta", "role": "Team Member"},
+      {"name": "Yeab Tsegaye", "role": "Team Member", "responsibility": "Finance Manager"},
+      {"name": "Stefan Stefanian", "role": "Team Member"}
+    ]
+  },
+  "howWeWork": {
+    "badge": "Our process",
+    "title": "How We Work",
+    "subtitle": "A straightforward process from first conversation to launch and ongoing support.",
+    "steps": [
+      {
+        "title": "Discover",
+        "description": "We listen to your goals, understand your business, and agree on a clear project scope."
+      },
+      {
+        "title": "Design",
+        "description": "We plan the structure and craft clean, accessible interfaces in English and Amharic."
+      },
+      {
+        "title": "Build",
+        "description": "We develop fast, responsive websites and applications with modern engineering tools."
+      },
+      {
+        "title": "Launch & Support",
+        "description": "We deploy your project, set up analytics and Google Business Profile, and stay available after launch."
+      }
     ]
   },
   "about": {
     "title": "Our Story",
-    "subtitle": "Siket (ስኬት) means success in Amharic.",
+    "whoWeAre": "Who We Are",
+    "subtitle": "Built in Addis Ababa by an eight-member engineering and computer science team.",
     "nameMeaning": "Siket (ስኬት) means success in Amharic. Siket Solutions exists to help local businesses succeed online — with websites, apps, Google Business Profiles, local SEO, clear reporting, and support that stays after launch.",
-    "story": "Siket Solutions was founded in Addis Ababa by eight HiLCoE students: four studying Software Engineering and four studying Computer Science.\n\nSiket (ስኬት) means success in Amharic. Our founding team is building digital services to help local businesses establish and grow their online presence.\n\nOur services include website design and development, web and mobile applications, Google Business Profile setup and management, local SEO, analytics and reporting, maintenance, and support.",
+    "story": "Siket Solutions is based in Addis Ababa, bringing together eight builders from HiLCoE: four in Software Engineering and four in Computer Science.\n\nOur team is building digital services to help local businesses establish and grow their online presence.\n\nOur services include website design and development, web and mobile applications, Google Business Profile setup and management, local SEO, analytics and reporting, maintenance, and support.",
     "mission": "To help local businesses succeed online with practical digital services.",
     "values": [
       {"title": "Care", "description": "We pay attention to the people and needs behind each project."},
       {"title": "Clarity", "description": "We communicate project scope and constraints directly."},
-      {"title": "Learning", "description": "As students, we keep building our skills through study and project work."},
+      {"title": "Learning", "description": "We keep sharpening our skills through ongoing research and hands-on project work."},
       {"title": "Community", "description": "We are based in Addis Ababa and want to contribute to local businesses."}
     ]
   },
@@ -135,7 +177,7 @@
     "homeTitle": "Siket Solutions — Web Design, Apps & Google Business | Addis Ababa",
     "servicesDescription": "Website design, web and mobile apps, Google Business Profile management, local SEO, analytics, and maintenance from Siket Solutions in Addis Ababa.",
     "portfolioDescription": "Explore the bilingual Hair Appointment Booking Website template and the Shine Management System built by the Siket Solutions team.",
-    "aboutDescription": "Siket means success. Siket Solutions is an Addis Ababa studio founded by eight HiLCoE students to help local businesses succeed online.",
+    "aboutDescription": "Siket means success. Siket Solutions is an Addis Ababa digital studio of eight Software Engineering and Computer Science builders helping local businesses succeed online.",
     "contactDescription": "Talk to Siket Solutions in Addis Ababa about a website, app, Google Business Profile, local SEO, or ongoing support."
   },
   "common": {

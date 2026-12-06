@@ -10,9 +10,12 @@ import type { Metadata } from 'next';
 import { useTranslations, useLocale } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { Check, ArrowRight } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import PageHero from '@/components/PageHero';
 import ScrollReveal from '@/components/ScrollReveal';
+import { ServiceIcon } from '@/components/ServiceIcon';
 import { localeAlternates, siteName } from '@/lib/site';
 
 type Props = { params: Promise<{ locale: string }> };
@@ -38,34 +41,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const services = [
-  {
-    id: 'web-design',
-    key: 'web',
-    icon: '🖥️',
-    color: 'var(--kd-navy-700)',
-    accent: '#4a82cc',
-  },
-  {
-    id: 'app-dev',
-    key: 'app',
-    icon: '📱',
-    color: '#065f46',
-    accent: '#10b981',
-  },
-  {
-    id: 'gmb',
-    key: 'gmb',
-    icon: '📍',
-    color: '#0e7490',
-    accent: '#06b6d4',
-  },
-  {
-    id: 'seo',
-    key: 'seo',
-    icon: '📈',
-    color: '#4c1d95',
-    accent: '#8b5cf6',
-  },
+  { id: 'web-design', key: 'web' },
+  { id: 'app-dev', key: 'app' },
+  { id: 'gmb', key: 'gmb' },
+  { id: 'seo', key: 'seo' },
+  { id: 'analytics', key: 'analytics' },
+  { id: 'support', key: 'support' },
 ];
 
 function ServiceFeatures({ skey }: { skey: string }) {
@@ -74,9 +55,9 @@ function ServiceFeatures({ skey }: { skey: string }) {
   return (
     <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
       {features.map((feature, i) => (
-        <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
-          <span style={{ color: '#10b981', fontWeight: '700', fontSize: '1.1rem', marginTop: '0.1rem', flexShrink: 0 }}>✓</span>
-          <span style={{ color: 'var(--text-secondary)', lineHeight: '1.6' }}>{feature}</span>
+        <li key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <Check size={18} color="var(--brand-primary)" strokeWidth={2.5} aria-hidden="true" style={{ flexShrink: 0 }} />
+          <span style={{ color: 'var(--text-secondary)', lineHeight: '1.6', fontSize: '1rem' }}>{feature}</span>
         </li>
       ))}
     </ul>
@@ -105,30 +86,20 @@ function ServiceSection({ service, index }: { service: typeof services[0]; index
           {/* Content */}
           <ScrollReveal style={{ order: isEven ? 1 : 2 }}>
             <div>
-              <div style={{
-                width: '60px',
-                height: '60px',
-                background: 'rgba(37, 99, 235, 0.08)',
-                border: '1.5px solid rgba(37, 99, 235, 0.2)',
-                borderRadius: '1rem',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '1.85rem',
-                marginBottom: '1.25rem',
-              }}>
-                {service.icon}
+              <div className="icon-box" style={{ width: '58px', height: '58px', marginBottom: '1.25rem' }}>
+                <ServiceIcon serviceId={service.id} size={26} />
               </div>
               <h2 style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', fontWeight: '800', color: 'var(--text-primary)', marginBottom: '1rem' }}>
                 {t('title')}
               </h2>
-              <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: '1.75', marginBottom: '1.75rem' }}>
+              <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: '1.7', marginBottom: '1.75rem' }}>
                 {t('description')}
               </p>
               <ServiceFeatures skey={service.key} />
               <div style={{ marginTop: '2rem' }}>
-                <Link href="/contact" className="btn btn-primary" id={`${service.id}-cta`}>
-                  {isAm ? 'የዋጋ ዝርዝር ያግኙ →' : 'Get a quote →'}
+                <Link href="/contact" className="btn btn-primary btn-pill" id={`${service.id}-cta`}>
+                  <span>{isAm ? 'የዋጋ ዝርዝር ያግኙ' : 'Get a quote'}</span>
+                  <ArrowRight size={18} aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -149,23 +120,37 @@ function ServiceSection({ service, index }: { service: typeof services[0]; index
                 overflow: 'hidden',
               }}
             >
-              {/* Tech cyber grid pattern overlay */}
+              {/* Brand grid pattern overlay */}
               <div
                 style={{
                   position: 'absolute',
                   inset: 0,
                   backgroundImage:
-                    'linear-gradient(to right, rgba(37, 99, 235, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px)',
+                    'linear-gradient(to right, rgba(15, 45, 107, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 45, 107, 0.06) 1px, transparent 1px)',
                   backgroundSize: '24px 24px',
                   pointerEvents: 'none',
                 }}
               />
-              <div style={{ fontSize: '5.5rem', opacity: 0.95, position: 'relative', zIndex: 1, filter: 'drop-shadow(0 10px 20px rgba(37,99,235,0.15))' }}>
-                {service.icon}
+              <div
+                style={{
+                  position: 'relative',
+                  zIndex: 1,
+                  width: '108px',
+                  height: '108px',
+                  borderRadius: '1.5rem',
+                  background: 'var(--bg-gold-soft)',
+                  border: '2px solid var(--border-highlight)',
+                  color: 'var(--brand-primary)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <ServiceIcon serviceId={service.id} size={52} />
               </div>
-              {/* Decorative tech rings */}
-              <div style={{ position: 'absolute', width: '220px', height: '220px', borderRadius: '50%', border: `2px solid rgba(37, 99, 235, 0.15)`, top: '-60px', right: '-60px' }} />
-              <div style={{ position: 'absolute', width: '150px', height: '150px', borderRadius: '50%', border: `1.5px dashed rgba(6, 182, 212, 0.25)`, bottom: '-40px', left: '-40px' }} />
+              {/* Decorative brand rings */}
+              <div style={{ position: 'absolute', width: '220px', height: '220px', borderRadius: '50%', border: '2px solid rgba(217, 119, 6, 0.18)', top: '-60px', right: '-60px' }} />
+              <div style={{ position: 'absolute', width: '150px', height: '150px', borderRadius: '50%', border: '1.5px dashed rgba(15, 45, 107, 0.22)', bottom: '-40px', left: '-40px' }} />
             </div>
           </ScrollReveal>
         </div>
@@ -184,22 +169,11 @@ export default function ServicesPage() {
       <Navbar />
       <main id="main-content">
         {/* Page header */}
-        <div
-          className="hero-gradient"
-          style={{ padding: 'clamp(5rem, 10vw, 8rem) 0 clamp(3rem, 6vw, 5rem)' }}
-        >
-          <div className="container-wide" style={{ textAlign: 'center' }}>
-            <span className="section-badge">
-              {isAm ? 'አገልግሎቶቻችን' : 'Our Services'}
-            </span>
-            <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: '900', color: 'var(--text-primary)', margin: '1rem 0' }}>
-              {t('title')}
-            </h1>
-            <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', maxWidth: '560px', margin: '0 auto' }}>
-              {t('subtitle')}
-            </p>
-          </div>
-        </div>
+        <PageHero
+          badge={isAm ? 'አገልግሎቶቻችን' : 'Our Services'}
+          title={t('title')}
+          subtitle={t('subtitle')}
+        />
 
         {/* Service sections */}
         {services.map((service, index) => (
@@ -207,23 +181,35 @@ export default function ServicesPage() {
         ))}
 
         {/* Bottom CTA */}
-        <section style={{ background: 'linear-gradient(135deg, #1e40af 0%, #2563eb 100%)', padding: 'clamp(3rem, 6vw, 5rem) 0' }}>
-          <div className="container-wide" style={{ textAlign: 'center' }}>
+        <section style={{ background: 'linear-gradient(135deg, #071428 0%, #0F2D6B 70%, #1A3F86 100%)', padding: 'clamp(3rem, 6vw, 5rem) 0', position: 'relative', overflow: 'hidden' }}>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 400 280"
+            fill="none"
+            preserveAspectRatio="none"
+            style={{ position: 'absolute', top: 0, right: 0, width: 'clamp(160px, 30vw, 340px)', height: '100%', pointerEvents: 'none', opacity: 0.9 }}
+          >
+            <path d="M400 0 C310 65 265 150 120 280 L400 280 Z" fill="#14336B" />
+            <path d="M400 155 C325 175 270 220 230 280 L400 280 Z" fill="#D97706" opacity="0.85" />
+            <path d="M400 12 C305 90 235 175 135 280" stroke="#FBBF24" strokeWidth="3" strokeLinecap="round" />
+          </svg>
+          <div className="container-wide" style={{ textAlign: 'center', position: 'relative', zIndex: 1 }}>
             <h2 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.5rem)', fontWeight: '800', color: '#ffffff', marginBottom: '1rem' }}>
               {isAm ? 'የትኛው አገልግሎት እንደሚያስፈልግዎ እርግጠኛ አይደሉም?' : 'Not sure which service you need?'}
             </h2>
-            <p style={{ color: 'rgba(255, 255, 255, 0.9)', marginBottom: '2rem' }}>
+            <p style={{ color: '#E2E8F0', fontSize: '1.05rem', marginBottom: '2rem' }}>
               {isAm
                 ? 'ስለ ቢዝነስዎ ይንገሩን — ትክክለኛውን መነሻ እናማክርዎታለን።'
                 : "Tell us about your business and we'll recommend the right starting point."}
             </p>
             <Link
               href="/contact"
-              className="btn btn-pill"
+              className="btn btn-primary btn-pill"
               id="services-bottom-cta"
-              style={{ background: '#ffffff', color: '#1e40af', fontWeight: '700', padding: '0.85rem 2.2rem', boxShadow: '0 8px 24px rgba(0,0,0,0.2)' }}
+              style={{ padding: '0.9rem 2.2rem' }}
             >
-              {isAm ? 'ያናግሩን →' : 'Talk to us →'}
+              <span>{isAm ? 'ያናግሩን' : 'Talk to us'}</span>
+              <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
         </section>

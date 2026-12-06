@@ -1,9 +1,13 @@
+import DeviceMockup from './DeviceMockup';
+
 interface ProjectCardProps {
   title: string;
   category: string;
   desc: string;
   tags: string[];
   icon: string;
+  desktopScreenshotSrc?: string;
+  mobileScreenshotSrc?: string;
 }
 
 export default function ProjectCard({
@@ -12,6 +16,8 @@ export default function ProjectCard({
   desc,
   tags,
   icon,
+  desktopScreenshotSrc,
+  mobileScreenshotSrc,
 }: ProjectCardProps) {
   return (
     <div
@@ -21,26 +27,41 @@ export default function ProjectCard({
         borderRadius: 'var(--radius-xl)',
         display: 'flex',
         flexDirection: 'column',
+        height: '100%',
       }}
     >
-      {/* Branded project identifier instead of an unverified screenshot. */}
+      {/* DeviceMockup Showcase Header */}
       <div
         style={{
-          minHeight: '176px',
-          aspectRatio: '16 / 7',
-          background: 'linear-gradient(140deg, #0F2D6B 0%, #173D80 72%, #D97706 72%, #F59E0B 100%)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontSize: '3rem',
-          fontWeight: 800,
-          color: '#FBBF24',
+          background: 'linear-gradient(145deg, var(--bg-secondary) 0%, var(--bg-gold-soft) 100%)',
+          padding: '1.35rem 1rem 0.75rem',
+          borderBottom: '1px solid var(--border-color)',
           position: 'relative',
           overflow: 'hidden',
         }}
       >
-        <div aria-hidden="true" style={{ position: 'relative', zIndex: 1, textShadow: '0 4px 16px rgba(0,0,0,0.3)' }}>
-          {icon}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            top: '-30px',
+            right: '-30px',
+            width: '160px',
+            height: '160px',
+            borderRadius: '50%',
+            background: 'radial-gradient(circle, rgba(245, 158, 11, 0.2) 0%, transparent 70%)',
+            pointerEvents: 'none',
+          }}
+        />
+        <div style={{ position: 'relative', zIndex: 1, maxWidth: '510px', margin: '0 auto' }}>
+          <DeviceMockup
+            headline={title}
+            subtext={category}
+            ctaLabel={icon}
+            desktopScreenshotSrc={desktopScreenshotSrc}
+            mobileScreenshotSrc={mobileScreenshotSrc}
+            compact
+          />
         </div>
       </div>
 
@@ -50,8 +71,8 @@ export default function ProjectCard({
           <span
             style={{
               fontSize: '0.78rem',
-              fontWeight: '700',
-              color: 'var(--brand-primary, #2563eb)',
+              fontWeight: '800',
+              color: 'var(--brand-primary)',
               textTransform: 'uppercase',
               letterSpacing: '0.06em',
             }}
@@ -62,8 +83,8 @@ export default function ProjectCard({
 
         <h3
           style={{
-            fontSize: '1.2rem',
-            fontWeight: '700',
+            fontSize: '1.25rem',
+            fontWeight: '800',
             marginBottom: '0.65rem',
             color: 'var(--text-primary)',
             letterSpacing: '-0.01em',
@@ -74,7 +95,7 @@ export default function ProjectCard({
 
         <p
           style={{
-            fontSize: '0.9rem',
+            fontSize: '1rem',
             color: 'var(--text-secondary)',
             lineHeight: '1.65',
             flex: 1,

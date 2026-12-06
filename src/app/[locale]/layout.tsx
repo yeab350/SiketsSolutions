@@ -9,20 +9,23 @@
  *  - Open Graph and hreflang meta tags
  */
 import type { Metadata } from 'next';
-import { Inter, Noto_Sans_Ethiopic } from 'next/font/google';
+import { Plus_Jakarta_Sans, Noto_Sans_Ethiopic } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { ThemeProvider } from '@/components/ThemeProvider';
+import { MotionProvider } from '@/components/MotionProvider';
+import { PageTransition } from '@/components/PageTransition';
 import { localeAlternates, SITE_EMAIL, SITE_NAME, SITE_URL, siteName } from '@/lib/site';
 import '../globals.css';
 
-// Latin font — Inter for clean modern look
-const inter = Inter({
+// Latin font — Plus Jakarta Sans for crisp modern agency typography
+const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-jakarta',
   display: 'swap',
+  weight: ['400', '500', '600', '700', '800'],
 });
 
 // Ethiopic font — Noto Sans Ethiopic for correct Amharic rendering
@@ -44,7 +47,8 @@ function localBusinessJsonLd(locale: string) {
       ? 'ስኬት ሶሉሽንስ በአዲስ አበባ ለሚገኙ ቢዝነሶች ድረ-ገጽ፣ ድር እና ሞባይል አፕ፣ የGoogle Business Profile አስተዳደር፣ አካባቢያዊ SEO፣ ትንታኔ እና ቀጣይ ድጋፍ ይሰጣል።'
       : 'Siket Solutions builds websites, web and mobile apps, Google Business Profiles, local SEO, analytics, and ongoing support for businesses in Addis Ababa.',
     email: SITE_EMAIL,
-    ...(SITE_URL ? { url: SITE_URL, logo: `${SITE_URL}/logo.svg` } : {}),
+    logo: SITE_URL ? `${SITE_URL}/brand/logo.svg` : '/brand/logo.svg',
+    ...(SITE_URL ? { url: SITE_URL } : {}),
     address: {
       '@type': 'PostalAddress',
       addressLocality: isAm ? 'አዲስ አበባ' : 'Addis Ababa',
@@ -125,7 +129,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       lang={locale}
       data-theme="light"
       suppressHydrationWarning
-      className={`${inter.variable} ${notoSansEthiopic.variable}`}
+      className={`${jakarta.variable} ${notoSansEthiopic.variable}`}
     >
       <head>
         <script
@@ -135,9 +139,11 @@ export default async function LocaleLayout({ children, params }: Props) {
       </head>
       <body className="antialiased">
         <ThemeProvider>
-          <NextIntlClientProvider messages={messages}>
-            {children}
-          </NextIntlClientProvider>
+          <MotionProvider>
+            <NextIntlClientProvider messages={messages}>
+              <PageTransition>{children}</PageTransition>
+            </NextIntlClientProvider>
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>
