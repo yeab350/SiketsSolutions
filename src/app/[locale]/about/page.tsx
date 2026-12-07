@@ -90,24 +90,21 @@ function TeamMemberCard({ index }: { index: number }) {
             fontSize: '1.05rem',
             fontWeight: '700',
             color: 'var(--text-primary)',
-            marginBottom: '0.35rem',
+            marginBottom: member.responsibility ? '0.45rem' : '0',
             marginTop: '0.5rem',
           }}
         >
           {member.name}
         </h3>
-        <p
-          style={{
-            fontSize: '0.9rem',
-            color: 'var(--brand-primary)',
-            fontWeight: '700',
-            marginBottom: '0.75rem',
-          }}
-        >
-          {member.role}
-        </p>
         {member.responsibility && (
-          <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: 0 }}>
+          <p
+            style={{
+              fontSize: '0.9rem',
+              color: 'var(--brand-primary)',
+              fontWeight: '600',
+              margin: 0,
+            }}
+          >
             {member.responsibility}
           </p>
         )}

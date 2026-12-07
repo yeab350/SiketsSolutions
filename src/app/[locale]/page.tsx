@@ -95,15 +95,9 @@ export default function HomePage() {
               </p>
             </ScrollReveal>
 
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
-                gap: '2rem',
-              }}
-            >
+            <div className="services-grid">
               {serviceItems.map((card, i) => (
-                <ScrollReveal key={card.id} delay={i * 70}>
+                <ScrollReveal key={card.id} delay={i * 70} style={{ height: '100%' }}>
                   <ServiceCard
                     id={card.id}
                     badge={t(`services.items.${card.key}.badge`)}

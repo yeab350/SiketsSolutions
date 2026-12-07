@@ -30,7 +30,7 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Configuration
 
-Set `NEXT_PUBLIC_FORMSPREE_ID` to enable contact-form submissions. Contact email defaults to `siketssolutions@gmail.com`; set `NEXT_PUBLIC_CONTACT_EMAIL` only to override it. Set `NEXT_PUBLIC_SITE_URL` to publish absolute canonical, sitemap, and robots URLs.
+Set `WEB3FORMS_ACCESS_KEY` (free tier from [Web3Forms](https://web3forms.com)) to enable contact-form email delivery via `/api/contact`. Contact email defaults to `siketssolutions@gmail.com`; set `NEXT_PUBLIC_CONTACT_EMAIL` only to override it. Set `NEXT_PUBLIC_SITE_URL` to publish absolute canonical, sitemap, and robots URLs.
 
 ## Learn More
 

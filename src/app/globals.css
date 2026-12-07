@@ -1389,6 +1389,26 @@ section[id] {
   }
 }
 
+/* Services 3x2 grid on desktop (3 on top, 3 on bottom) */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: stretch;
+}
+
+@media (max-width: 1024px) {
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Template location pill */
 .pill-location {
   display: inline-flex;

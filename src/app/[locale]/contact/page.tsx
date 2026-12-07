@@ -1,4 +1,4 @@
-/** Contact page with a Formspree form and an email-composer fallback. */
+/** Contact page backed by /api/contact (Web3Forms) with an email-composer fallback. */
 'use client';
 
 import { useState, Suspense, FormEvent } from 'react';
@@ -11,8 +11,6 @@ import PageHero from '@/components/PageHero';
 import ScrollReveal from '@/components/ScrollReveal';
 import { SITE_EMAIL } from '@/lib/site';
 
-const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID;
-const FORMSPREE_URL = FORMSPREE_ID ? `https://formspree.io/f/${FORMSPREE_ID}` : null;
 const MAILTO_FALLBACK = `mailto:${SITE_EMAIL}?subject=Contact%20Siket%20Solutions`;
 
 type FormState = 'idle' | 'sending' | 'success' | 'error';
@@ -37,30 +35,32 @@ function ContactFormFields() {
       ? `ሰላም የስኬት ሶሉሽንስ ቡድን፣ ስለ ${serviceName.am} ማወቅ እፈልጋለሁ።`
       : `Hello Siket Solutions, I would like to ask about ${serviceName.en}.`
     : '';
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: initialMessage });
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: initialMessage, botcheck: '' });
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!FORMSPREE_URL) {
-      setState('error');
-      return;
-    }
     setState('sending');
+    setErrorMessage(null);
 
     try {
-      const res = await fetch(FORMSPREE_URL, {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, locale }),
       });
 
-      if (res.ok) {
+      const data = (await res.json().catch(() => null)) as { success?: boolean; message?: string } | null;
+
+      if (res.ok && data?.success) {
         setState('success');
-        setFormData({ name: '', email: '', phone: '', message: '' });
+        setFormData({ name: '', email: '', phone: '', message: '', botcheck: '' });
       } else {
-        throw new Error('Submission failed');
+        setErrorMessage(data?.message || null);
+        setState('error');
       }
     } catch {
+      setErrorMessage(null);
       setState('error');
     }
   };
@@ -77,13 +77,31 @@ function ContactFormFields() {
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1rem', color: '#10b981' }}>
           <CheckCircle2 size={44} aria-hidden="true" />
         </div>
-        <p style={{ fontSize: '1.1rem', fontWeight: '600', color: 'var(--text-primary)' }}>{t('success')}</p>
+        <p style={{ fontSize: '1.1rem', fontWeight: '600', color: 'var(--text-primary)', marginBottom: '1.25rem' }}>{t('success')}</p>
+        <button
+          type="button"
+          onClick={() => setState('idle')}
+          className="btn btn-outline btn-pill"
+          style={{ fontSize: '0.9rem', padding: '0.6rem 1.35rem' }}
+        >
+          {isAm ? 'ሌላ መልእክት ላክ' : 'Send another message'}
+        </button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', position: 'relative' }}>
+      <input
+        type="text"
+        name="botcheck"
+        value={formData.botcheck}
+        onChange={(e) => setFormData({ ...formData, botcheck: e.target.value })}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0, pointerEvents: 'none' }}
+      />
       <div>
         <label htmlFor="contact-name" style={{ display: 'block', fontSize: '0.88rem', fontWeight: '600', color: 'var(--text-primary)', marginBottom: '0.45rem' }}>
           {t('name')} *
@@ -144,7 +162,7 @@ function ContactFormFields() {
       {state === 'error' && (
         <div style={{ padding: '0.85rem 1rem', background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.25)', borderRadius: '0.5rem' }}>
           <p style={{ color: '#ef4444', fontSize: '0.88rem', margin: 0 }}>
-            {t('error')}{' '}
+            {isAm ? t('error') : errorMessage || t('error')}{' '}
             <a href={MAILTO_FALLBACK} style={{ textDecoration: 'underline', color: '#ef4444' }}>
               {isAm ? 'ኢሜይል መተግበሪያን ይክፈቱ' : 'Open your email app'}
             </a>
