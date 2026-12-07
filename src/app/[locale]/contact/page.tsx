@@ -53,11 +53,16 @@ function ContactFormFields() {
       const validateData = (await validateRes.json().catch(() => null)) as {
         success?: boolean;
         accessKey?: string;
+        code?: string;
         message?: string;
       } | null;
 
       if (!validateRes.ok || !validateData?.success || !validateData.accessKey) {
-        setErrorMessage(validateData?.message || null);
+        if (isAm && validateData?.code === 'INVALID_EMAIL') {
+          setErrorMessage('እባክዎ ትክክለኛ እና የሚሰራ የኢሜይል አድራሻ ያስገቡ።');
+        } else {
+          setErrorMessage(validateData?.message || null);
+        }
         setState('error');
         return;
       }
@@ -195,7 +200,7 @@ function ContactFormFields() {
       {state === 'error' && (
         <div style={{ padding: '0.85rem 1rem', background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.25)', borderRadius: '0.5rem' }}>
           <p style={{ color: '#ef4444', fontSize: '0.88rem', margin: 0 }}>
-            {isAm ? t('error') : errorMessage || t('error')}{' '}
+            {errorMessage || t('error')}{' '}
             <a href={MAILTO_FALLBACK} style={{ textDecoration: 'underline', color: '#ef4444' }}>
               {isAm ? 'ኢሜይል መተግበሪያን ይክፈቱ' : 'Open your email app'}
             </a>

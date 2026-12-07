@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { validateRealEmail } from '@/lib/validateEmail';
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
@@ -71,9 +70,14 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (!EMAIL_REGEX.test(email) || email.length > 254) {
+    const emailCheck = await validateRealEmail(email);
+    if (!emailCheck.valid) {
       return NextResponse.json(
-        { success: false, message: 'Please enter a valid email address.' },
+        {
+          success: false,
+          code: 'INVALID_EMAIL',
+          message: emailCheck.message || 'Please enter a real email address.',
+        },
         { status: 400 }
       );
     }
