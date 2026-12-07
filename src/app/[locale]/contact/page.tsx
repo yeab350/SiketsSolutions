@@ -44,19 +44,52 @@ function ContactFormFields() {
     setErrorMessage(null);
 
     try {
-      const res = await fetch('/api/contact', {
+      const validateRes = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ ...formData, locale }),
       });
 
-      const data = (await res.json().catch(() => null)) as { success?: boolean; message?: string } | null;
+      const validateData = (await validateRes.json().catch(() => null)) as {
+        success?: boolean;
+        accessKey?: string;
+        message?: string;
+      } | null;
 
-      if (res.ok && data?.success) {
+      if (!validateRes.ok || !validateData?.success || !validateData.accessKey) {
+        setErrorMessage(validateData?.message || null);
+        setState('error');
+        return;
+      }
+
+      // Web3Forms free plan requires submitting directly from the browser client
+      const w3fRes = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: validateData.accessKey,
+          subject: `New Inquiry from ${formData.name.trim()} — Siket Solutions`,
+          from_name: 'Siket Solutions Website',
+          replyto: formData.email.trim(),
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim() || 'Not provided',
+          message: formData.message.trim(),
+          locale,
+          botcheck: false,
+        }),
+      });
+
+      const w3fData = (await w3fRes.json().catch(() => null)) as {
+        success?: boolean;
+        message?: string;
+      } | null;
+
+      if (w3fRes.ok && w3fData?.success) {
         setState('success');
         setFormData({ name: '', email: '', phone: '', message: '', botcheck: '' });
       } else {
-        setErrorMessage(data?.message || null);
+        setErrorMessage(w3fData?.message || null);
         setState('error');
       }
     } catch {

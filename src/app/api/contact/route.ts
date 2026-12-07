@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
@@ -64,7 +63,6 @@ export async function POST(request: NextRequest) {
     const email = typeof body.email === 'string' ? body.email.trim() : '';
     const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
     const message = typeof body.message === 'string' ? body.message.trim() : '';
-    const locale = body.locale === 'am' ? 'am' : 'en';
 
     if (name.length < 2 || name.length > 120) {
       return NextResponse.json(
@@ -109,44 +107,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const upstreamRes = await fetch(WEB3FORMS_ENDPOINT, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify({
-        access_key: accessKey,
-        subject: `New Inquiry from ${name} — Siket Solutions`,
-        from_name: 'Siket Solutions Website',
-        replyto: email,
-        name,
-        email,
-        phone: phone || 'Not provided',
-        message,
-        locale,
-        botcheck: false,
-      }),
-    });
-
-    const upstreamData = (await upstreamRes.json().catch(() => null)) as {
-      success?: boolean;
-      message?: string;
-    } | null;
-
-    if (!upstreamRes.ok || !upstreamData?.success) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: upstreamData?.message || 'Unable to send message right now.',
-        },
-        { status: 502 }
-      );
-    }
-
+    // Web3Forms' free plan blocks server-side IPs (403) and requires client-side submission.
+    // We validate, rate-limit, and check the honeypot here, then hand off the public form key.
     return NextResponse.json({
       success: true,
-      message: 'Message sent successfully.',
+      accessKey,
     });
   } catch (error) {
     console.error('Contact API error:', error);
