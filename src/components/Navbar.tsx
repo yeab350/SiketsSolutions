@@ -53,12 +53,12 @@ export default function Navbar() {
 
   // Close mobile menu on route change
   useEffect(() => {
-    setIsMobileOpen(false);
+    const id = requestAnimationFrame(() => setIsMobileOpen(false));
+    return () => cancelAnimationFrame(id);
   }, [pathname]);
 
-  // Language switch — next-intl router handles locale prefix automatically
+  // Language switch — next-intl router handles locale prefix and cookie automatically
   const switchLocale = (newLocale: 'en' | 'am') => {
-    document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=31536000`;
     router.replace(pathname, { locale: newLocale });
   };
 

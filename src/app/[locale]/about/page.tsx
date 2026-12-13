@@ -9,7 +9,7 @@
  */
 import type { Metadata } from 'next';
 import { useTranslations, useLocale } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { HeartHandshake, MessageSquareText, GraduationCap, Building2, Code2, Cpu, MapPin, Users } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -175,7 +175,13 @@ function TeamSection() {
   );
 }
 
-export default function AboutPage() {
+export default async function AboutPage({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  return <AboutPageContent />;
+}
+
+function AboutPageContent() {
   const t = useTranslations('about');
   const locale = useLocale();
   const isAm = locale === 'am';
@@ -262,7 +268,7 @@ export default function AboutPage() {
         </section>
 
         {/* Mission section */}
-        <section className="section" style={{ background: 'var(--bg-secondary)' }}>
+        <section className="section section-soft">
           <div className="container-wide" style={{ textAlign: 'center' }}>
             <ScrollReveal>
               <span className="section-badge">{isAm ? 'ተልዕኳችን' : 'Our mission'}</span>

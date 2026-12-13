@@ -5,7 +5,7 @@
  * container-wide layouts (up to 1720px), and rich tech animations.
  */
 import { useTranslations, useLocale } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { Link } from '@/i18n/navigation';
 import { ArrowRight, Compass, PenTool, Code2, Rocket } from 'lucide-react';
@@ -39,7 +39,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function HomePage() {
+export default async function HomePage({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  return <HomePageContent />;
+}
+
+function HomePageContent() {
   const t = useTranslations();
   const locale = useLocale();
   const isAm = locale === 'am';
@@ -115,7 +121,7 @@ export default function HomePage() {
         {/* ================================================================
             HOW WE WORK (4-Step Agency Process)
         ================================================================ */}
-        <section id="how-we-work" className="section" style={{ background: 'var(--bg-secondary)' }}>
+        <section id="how-we-work" className="section section-soft">
           <div className="container-wide">
             <ScrollReveal style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
               <span className="section-badge">{t('howWeWork.badge')}</span>

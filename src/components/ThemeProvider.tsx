@@ -27,8 +27,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     // Read stored preference or default to light mode
     const stored = localStorage.getItem('kd-theme') as Theme | null;
     const initial = stored ?? 'light';
-    setTheme(initial);
     document.documentElement.setAttribute('data-theme', initial);
+    const id = requestAnimationFrame(() => setTheme(initial));
+    return () => cancelAnimationFrame(id);
   }, []);
 
   const toggleTheme = () => {

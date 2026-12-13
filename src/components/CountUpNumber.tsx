@@ -17,7 +17,6 @@ export default function CountUpNumber({ value }: CountUpNumberProps) {
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
-      setDisplay(value);
       return;
     }
 

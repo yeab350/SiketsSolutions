@@ -23,7 +23,6 @@ export default function Footer() {
   const contactEmail = SITE_EMAIL;
 
   const switchLocale = (newLocale: 'en' | 'am') => {
-    document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=31536000`;
     router.replace(pathname, { locale: newLocale });
   };
 

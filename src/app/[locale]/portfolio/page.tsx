@@ -1,7 +1,7 @@
 /** Portfolio page with the team's supplied project descriptions. */
 import type { Metadata } from 'next';
 import { useTranslations, useLocale } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { ArrowRight } from 'lucide-react';
 import Navbar from '@/components/Navbar';
@@ -41,7 +41,13 @@ const projectMarks = ['HB', 'SM'];
 const projectScreenshots = ['/projects/hair-booking.jpg', '/projects/shine-system.jpg'];
 const projectMobileScreenshots = ['/projects/hair-booking-phone.jpg', '/projects/shine-system-phone.jpg'];
 
-export default function PortfolioPage() {
+export default async function PortfolioPage({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  return <PortfolioPageContent />;
+}
+
+function PortfolioPageContent() {
   const t = useTranslations('portfolio');
   const locale = useLocale();
   const isAm = locale === 'am';
@@ -96,7 +102,7 @@ export default function PortfolioPage() {
         </section>
 
         {/* CTA */}
-        <section style={{ background: 'var(--bg-secondary)', padding: 'clamp(3rem, 6vw, 5rem) 0', textAlign: 'center' }}>
+        <section className="section-soft" style={{ padding: 'clamp(3rem, 6vw, 5rem) 0', textAlign: 'center' }}>
           <div className="container-wide">
             <ScrollReveal>
               <h2 className="section-title">{isAm ? 'አዲስ ፕሮጀክት በልብዎ አለ?' : 'Have a project in mind?'}</h2>

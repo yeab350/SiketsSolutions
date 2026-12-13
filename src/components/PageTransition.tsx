@@ -10,9 +10,9 @@ export function PageTransition({ children }: { children: ReactNode }) {
   return (
     <m.div
       key={pathname}
-      initial={{ opacity: 0 }}
+      initial={{ opacity: 0.94 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.25, ease: 'easeOut' }}
+      transition={{ duration: 0.14, ease: 'easeOut' }}
     >
       {children}
     </m.div>

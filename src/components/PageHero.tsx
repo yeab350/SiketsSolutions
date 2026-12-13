@@ -32,10 +32,9 @@ export default function PageHero({ badge, title, subtitle }: PageHeroProps) {
     <section
       className="hero-gradient"
       style={{
-        padding: 'clamp(3.25rem, 6vw, 4.75rem) 0 clamp(2.75rem, 5vw, 4rem)',
+        padding: 'clamp(3.25rem, 6vw, 4.75rem) 0 clamp(3rem, 5vw, 4.25rem)',
         position: 'relative',
         overflow: 'hidden',
-        borderBottom: '1px solid var(--border-color)',
       }}
     >
       {/* Decorative soft gold circle on right */}
@@ -53,21 +52,25 @@ export default function PageHero({ badge, title, subtitle }: PageHeroProps) {
             : 'radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, transparent 72%)',
           pointerEvents: 'none',
           zIndex: 0,
+          maskImage: 'linear-gradient(to bottom, black 55%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 55%, transparent 100%)',
         }}
       />
 
-      {/* Decorative navy curve & gold swoosh on right edge */}
+      {/* Decorative navy curve & gold swoosh on right edge (fades smoothly before section bottom) */}
       <div
         aria-hidden="true"
         className="hero-decorative-swoosh"
         style={{
           position: 'absolute',
-          top: '-20px',
-          right: '-10px',
+          top: 0,
+          right: 0,
           width: 'clamp(180px, 28vw, 380px)',
-          height: '120%',
+          height: '100%',
           pointerEvents: 'none',
           zIndex: 0,
+          maskImage: 'linear-gradient(to bottom, black 42%, transparent 96%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 42%, transparent 96%)',
         }}
       >
         <svg
@@ -93,6 +96,21 @@ export default function PageHero({ badge, title, subtitle }: PageHeroProps) {
           />
         </svg>
       </div>
+
+      {/* Seamless bottom fade into the page background */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: '64px',
+          background: 'linear-gradient(to bottom, transparent 0%, var(--bg-primary) 100%)',
+          pointerEvents: 'none',
+          zIndex: 0,
+        }}
+      />
 
       <div className="container-wide" style={{ position: 'relative', zIndex: 1 }}>
         <m.div

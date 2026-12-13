@@ -16,20 +16,17 @@ export default function AppleIcon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#0F2D6B',
+          background: '#0E1A2B',
           borderRadius: '36px',
         }}
       >
-        <svg width="116" height="116" viewBox="0 0 48 48" fill="none">
-          <defs>
-            <linearGradient id="g" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FDE68A" />
-              <stop offset="55%" stopColor="#FBBF24" />
-              <stop offset="100%" stopColor="#D97706" />
-            </linearGradient>
-          </defs>
-          <path d="M42 4H19L4 17L23 25.5L29 20.5L15.5 16.5L23 11H35L42 4Z" fill="url(#g)" />
-          <path d="M6 44H29L44 31L25 22.5L19 27.5L32.5 31.5L25 37H13L6 44Z" fill="url(#g)" />
+        <svg width="124" height="124" viewBox="0 0 100 100" fill="none">
+          <path d="M72 24C30 12 24 46 50 50C76 54 70 88 28 76" fill="none" stroke="#F6F4EE" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="35.5" cy="31" r="6" fill="#F6F4EE" />
+          <circle cx="50" cy="50" r="6" fill="#F6F4EE" />
+          <circle cx="64.5" cy="69" r="6" fill="#F6F4EE" />
+          <circle cx="28" cy="76" r="6" fill="#0E1A2B" stroke="#F6F4EE" strokeWidth="4" />
+          <circle cx="72" cy="24" r="10" fill="#F5A623" />
         </svg>
       </div>
     ),

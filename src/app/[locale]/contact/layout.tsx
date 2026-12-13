@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { localeAlternates, siteName } from '@/lib/site';
 
 type Props = {
@@ -32,6 +32,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function ContactLayout({ children }: Props) {
+export default async function ContactLayout({ children, params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   return children;
 }

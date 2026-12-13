@@ -23,25 +23,21 @@ export default function OpenGraphImage() {
           fontFamily: 'system-ui, sans-serif',
         }}
       >
-        {/* Top bar: S mark + SIKET SOLUTIONS */}
+        {/* Top bar: Node path S mark + SIKET SOLUTIONS */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-          <svg width="76" height="76" viewBox="0 0 48 48" fill="none">
-            <defs>
-              <linearGradient id="og-g" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#FDE68A" />
-                <stop offset="55%" stopColor="#FBBF24" />
-                <stop offset="100%" stopColor="#D97706" />
-              </linearGradient>
-            </defs>
-            <path d="M42 4H19L4 17L23 25.5L29 20.5L15.5 16.5L23 11H35L42 4Z" fill="url(#og-g)" />
-            <path d="M6 44H29L44 31L25 22.5L19 27.5L32.5 31.5L25 37H13L6 44Z" fill="url(#og-g)" />
+          <svg width="88" height="88" viewBox="0 0 100 100" fill="none">
+            <path d="M72 24C30 12 24 46 50 50C76 54 70 88 28 76" fill="none" stroke="#F6F4EE" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="35.5" cy="31" r="6" fill="#F6F4EE" />
+            <circle cx="50" cy="50" r="6" fill="#F6F4EE" />
+            <circle cx="64.5" cy="69" r="6" fill="#F6F4EE" />
+            <circle cx="28" cy="76" r="6" fill="#0E1A2B" stroke="#F6F4EE" strokeWidth="4" />
+            <circle cx="72" cy="24" r="10" fill="#F5A623" />
           </svg>
-          <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <span style={{ fontSize: '42px', fontWeight: 900, letterSpacing: '0.16em', lineHeight: 1 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            <span style={{ fontSize: '44px', fontWeight: 800, letterSpacing: '0.06em', lineHeight: 1 }}>
               SIKET
             </span>
-            <div style={{ width: '260px', height: '3px', background: '#FBBF24', margin: '8px 0 6px' }} />
-            <span style={{ fontSize: '18px', fontWeight: 700, letterSpacing: '0.42em', color: '#F8FAFC' }}>
+            <span style={{ fontSize: '18px', fontWeight: 600, letterSpacing: '0.34em', color: '#CBD5E1' }}>
               SOLUTIONS
             </span>
           </div>

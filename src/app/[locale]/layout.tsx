@@ -11,7 +11,7 @@
 import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans, Noto_Sans_Ethiopic } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getTranslations } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { ThemeProvider } from '@/components/ThemeProvider';
@@ -102,6 +102,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: t('defaultDescription'),
     },
     alternates: localeAlternates('/', locale),
+    verification: {
+      google: 'JCH_nIoNF1Yir7P17giHrgMgooJiiaOdYajRRaEK03o',
+    },
     robots: {
       index: true,
       follow: true,
@@ -120,6 +123,8 @@ export default async function LocaleLayout({ children, params }: Props) {
   if (!routing.locales.includes(locale as 'en' | 'am')) {
     notFound();
   }
+
+  setRequestLocale(locale);
 
   // Load messages for the current locale
   const messages = await getMessages();

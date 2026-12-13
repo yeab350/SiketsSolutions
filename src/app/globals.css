@@ -135,9 +135,10 @@ html {
 
 body {
   font-family: var(--font-body);
+  background: linear-gradient(180deg, #fffdf8 0%, #fffdf9 50%, #fdf9f0 100%);
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.35s ease, color 0.35s ease;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -146,6 +147,11 @@ body {
   width: 100%;
   margin: 0;
   padding: 0;
+}
+
+[data-theme="dark"] body {
+  background: linear-gradient(180deg, #06101f 0%, #071220 50%, #081528 100%);
+  background-color: var(--bg-primary);
 }
 
 /* Ethiopic font for lang="am" */
@@ -212,6 +218,17 @@ a {
 .section {
   padding: var(--section-py) 0;
   position: relative;
+}
+
+/* Smooth vertical gradient band — no hard horizontal seams between sections */
+.section-soft {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--bg-secondary) 14%,
+    var(--bg-secondary) 86%,
+    transparent 100%
+  );
 }
 
 section[id] {
@@ -395,14 +412,16 @@ section[id] {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--bg-glass);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border-color);
-  transition: box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+  background: #fffdf8;
+  border-bottom: none;
+  transition: box-shadow 0.3s ease, background 0.3s ease;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
+}
+
+[data-theme="dark"] .navbar {
+  background: linear-gradient(90deg, #050d1a 0%, #081526 55%, #0c1f3a 100%);
 }
 
 .navbar-inner {
@@ -414,8 +433,10 @@ section[id] {
 }
 
 .navbar.scrolled {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   box-shadow: var(--shadow-md);
-  border-bottom-color: rgba(217, 119, 6, 0.25);
 }
 
 .navbar.scrolled .navbar-inner {
@@ -457,8 +478,9 @@ section[id] {
   background: linear-gradient(
     180deg,
     #fffdf8 0%,
-    #ffffff 55%,
-    #fbf5e8 100%
+    #ffffff 48%,
+    rgba(251, 245, 232, 0.45) 82%,
+    transparent 100%
   );
   position: relative;
   overflow: hidden;
@@ -466,13 +488,9 @@ section[id] {
 }
 
 [data-theme="dark"] .hero-gradient {
-  background: linear-gradient(
-    135deg,
-    #050d1a 0%,
-    #0a1929 40%,
-    #0f2748 80%,
-    #0F2D6B 100%
-  );
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(15, 45, 107, 0.28) 52%, #06101f 100%),
+    linear-gradient(90deg, #050d1a 0%, #081526 55%, #0c1f3a 100%);
 }
 
 /* Cyber grid background pattern */
@@ -968,7 +986,11 @@ section[id] {
 .footer {
   background: var(--kd-navy-950);
   color: #94a3b8;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: none;
+}
+
+[data-theme="dark"] .footer {
+  background: linear-gradient(180deg, transparent 0%, #050d1a 18%, #071428 100%);
 }
 
 /* --------------------------------------------------------------------------
