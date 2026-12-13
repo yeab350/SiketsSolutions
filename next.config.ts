@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
 
+  experimental: {
+    agentUpgrade: 'security',
+  },
+
   // Image optimization
   images: {
     formats: ['image/avif', 'image/webp'],
