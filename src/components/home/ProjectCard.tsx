@@ -28,7 +28,7 @@ export default function ProjectCard({
 }: ProjectCardProps) {
   return (
     <article
-      className="tech-card"
+      className="tech-card project-card"
       tabIndex={0}
       aria-label={title}
       style={{

@@ -1,6 +1,10 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
+import { m, useReducedMotion } from 'framer-motion';
+import { MOTION_EASE, MOTION_VIEWPORT } from '@/components/motion';
 import Logo from '@/components/Logo';
 
 interface DeviceMockupProps {
@@ -116,10 +120,25 @@ export default function DeviceMockup({
 }: DeviceMockupProps) {
   const navT = useTranslations('nav');
   const miniNav = [navT('home'), navT('services'), navT('portfolio'), navT('about'), navT('contact')];
+  const prefersReduced = useReducedMotion();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [isInView, setIsInView] = useState(true);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || prefersReduced) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [prefersReduced]);
 
   return (
     <div
-      className="device-float"
+      ref={rootRef}
+      className="project-mockup-zoom"
       style={{
         position: 'relative',
         width: '100%',
@@ -145,7 +164,13 @@ export default function DeviceMockup({
       />
 
       {/* Single 3D Perspective Wrapper for Assembled Laptop (Lid + Hinge + Base move together) */}
-      <div
+      <m.div
+        className={!compact ? 'device-float' : undefined}
+        data-paused={!isInView ? 'true' : undefined}
+        initial={compact && !prefersReduced ? { opacity: 0, x: -24 } : false}
+        whileInView={compact && !prefersReduced ? { opacity: 1, x: 0 } : undefined}
+        viewport={MOTION_VIEWPORT}
+        transition={{ duration: 0.55, ease: MOTION_EASE }}
         style={{
           width: compact ? '88%' : '86%',
           perspective: '1800px',
@@ -214,37 +239,39 @@ export default function DeviceMockup({
                   aspectRatio: '16 / 10',
                   borderRadius: compact ? '3px' : '5px',
                   overflow: 'hidden',
-                  background: '#ffffff',
+                  background: desktopScreenshotSrc ? '#ffffff' : '#071428',
                   position: 'relative',
                 }}
               >
                 {desktopScreenshotSrc ? (
-                  <img
+                  <Image
                     src={desktopScreenshotSrc}
                     alt={`${headline} preview`}
+                    fill
+                    sizes="(max-width: 768px) 80vw, 440px"
+                    loading="lazy"
                     style={{
-                      width: '100%',
-                      height: '100%',
                       objectFit: fitScreenshots,
                       objectPosition: fitScreenshots === 'contain' ? 'center center' : 'top center',
-                      display: 'block',
                       background: fitScreenshots === 'contain' ? '#faf8f5' : undefined,
                     }}
                   />
                 ) : (
-                  /* 2x Resolution Miniature Site (200% size scaled by 0.5 for crisp text) */
+                  /* 2x Resolution Miniature Site (decorative) */
                   <div
+                    aria-hidden="true"
                     style={{
                       position: 'absolute',
                       top: 0,
                       left: 0,
-                      width: '200%',
-                      height: '200%',
+                      width: '201%',
+                      height: '201%',
                       transform: 'scale(0.5)',
                       transformOrigin: 'top left',
                       display: 'flex',
                       flexDirection: 'column',
-                      background: '#ffffff',
+                      background: '#071428',
+                      userSelect: 'none',
                     }}
                   >
                     {/* Miniature Top Header Bar */}
@@ -430,12 +457,14 @@ export default function DeviceMockup({
             >
               {/* Top Section: Left Speaker Grille + Recessed Labeled Keyboard + Right Speaker Grille */}
               <div
+                aria-hidden="true"
                 style={{
                   width: '100%',
                   height: '62%',
                   display: 'flex',
                   alignItems: 'stretch',
                   gap: compact ? '3px' : '6px',
+                  userSelect: 'none',
                 }}
               >
                 {/* Left Speaker Grille */}
@@ -473,6 +502,9 @@ export default function DeviceMockup({
                       {row.map((keyObj, kIdx) => (
                         <div
                           key={kIdx}
+                          className="device-key"
+                          data-key={keyObj.label}
+                          aria-hidden="true"
                           style={{
                             flex: keyObj.flex ?? 1,
                             background: 'linear-gradient(180deg, #273244 0%, #161e2b 100%)',
@@ -490,9 +522,7 @@ export default function DeviceMockup({
                             userSelect: 'none',
                             overflow: 'hidden',
                           }}
-                        >
-                          {keyObj.label}
-                        </div>
+                        />
                       ))}
                     </div>
                   ))}
@@ -538,10 +568,16 @@ export default function DeviceMockup({
             </div>
           </div>
         </div>
-      </div>
+      </m.div>
 
       {/* ================= OVERLAPPING PHONE (Bottom-Right Corner Only, ~half laptop height) ================= */}
-      <div
+      <m.div
+        className={!compact ? 'device-float-phone' : undefined}
+        data-paused={!isInView ? 'true' : undefined}
+        initial={compact && !prefersReduced ? { opacity: 0, x: 24 } : false}
+        whileInView={compact && !prefersReduced ? { opacity: 1, x: 0 } : undefined}
+        viewport={MOTION_VIEWPORT}
+        transition={{ duration: 0.45, delay: 0.08, ease: MOTION_EASE }}
         style={{
           position: 'absolute',
           right: compact ? '0.5%' : '0',
@@ -549,15 +585,19 @@ export default function DeviceMockup({
           width: compact ? '26%' : '23.5%',
           minWidth: compact ? '82px' : '110px',
           maxWidth: compact ? '126px' : '152px',
-          transform: 'perspective(900px) rotateY(-8deg) rotateZ(2deg)',
-          background: 'linear-gradient(145deg, #334155 0%, #0b1120 100%)',
-          borderRadius: compact ? '13px' : '20px',
-          padding: compact ? '3.5px' : '5.5px',
-          boxShadow: '0 22px 40px -8px rgba(7, 20, 40, 0.45)',
-          border: '1px solid rgba(255,255,255,0.2)',
           zIndex: 3,
         }}
       >
+        <div
+          style={{
+            transform: 'perspective(900px) rotateY(-8deg) rotateZ(2deg)',
+            background: 'linear-gradient(145deg, #334155 0%, #0b1120 100%)',
+            borderRadius: compact ? '13px' : '20px',
+            padding: compact ? '3.5px' : '5.5px',
+            boxShadow: '0 22px 40px -8px rgba(7, 20, 40, 0.45)',
+            border: '1px solid rgba(255,255,255,0.2)',
+          }}
+        >
         {/* Phone Screen */}
         <div
           style={{
@@ -585,21 +625,22 @@ export default function DeviceMockup({
           />
 
           {mobileScreenshotSrc ? (
-            <img
+            <Image
               src={mobileScreenshotSrc}
               alt={`${headline} mobile preview`}
+              fill
+              sizes="(max-width: 768px) 28vw, 140px"
+              loading="lazy"
               style={{
-                width: '100%',
-                height: '100%',
                 objectFit: fitScreenshots,
                 objectPosition: fitScreenshots === 'contain' ? 'center center' : 'top center',
-                display: 'block',
                 background: fitScreenshots === 'contain' ? '#ffffff' : undefined,
               }}
             />
           ) : (
-            /* 2x Resolution Phone Screen */
+            /* 2x Resolution Phone Screen (decorative) */
             <div
+              aria-hidden="true"
               style={{
                 position: 'absolute',
                 top: 0,
@@ -612,6 +653,7 @@ export default function DeviceMockup({
                 flexDirection: 'column',
                 justifyContent: 'space-between',
                 background: '#ffffff',
+                userSelect: 'none',
               }}
             >
               {/* Top Content Area (Logo + Headline + Subtext + Gold Button) */}
@@ -702,7 +744,8 @@ export default function DeviceMockup({
             </div>
           )}
         </div>
-      </div>
+        </div>
+      </m.div>
     </div>
   );
 }

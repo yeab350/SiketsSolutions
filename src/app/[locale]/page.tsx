@@ -8,13 +8,16 @@ import { useTranslations, useLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { Link } from '@/i18n/navigation';
-import { ArrowRight, Compass, PenTool, Code2, Rocket } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ScrollReveal from '@/components/ScrollReveal';
+import { Stagger, StaggerItem, CountUp } from '@/components/motion';
 import HeroSection from '@/components/home/ClearHeroSection';
 import ServiceCard from '@/components/home/ServiceCard';
 import ProjectCard from '@/components/home/ProjectCard';
+import HowWeWorkGrid from '@/components/home/HowWeWorkGrid';
+import CtaBannerCard from '@/components/home/CtaBannerCard';
 import { localeAlternates, siteName } from '@/lib/site';
 
 type Props = { params: Promise<{ locale: string }> };
@@ -63,7 +66,6 @@ function HomePageContent() {
     title: string;
     description: string;
   }>;
-  const howWeWorkIcons = [Compass, PenTool, Code2, Rocket];
 
   const portfolioItems = t.raw('portfolio.projects') as Array<{
     title: string;
@@ -101,9 +103,9 @@ function HomePageContent() {
               </p>
             </ScrollReveal>
 
-            <div className="services-grid">
-              {serviceItems.map((card, i) => (
-                <ScrollReveal key={card.id} delay={i * 70} style={{ height: '100%' }}>
+            <Stagger className="services-grid" staggerDelay={0.08}>
+              {serviceItems.map((card) => (
+                <StaggerItem key={card.id} style={{ height: '100%' }}>
                   <ServiceCard
                     id={card.id}
                     badge={t(`services.items.${card.key}.badge`)}
@@ -112,9 +114,9 @@ function HomePageContent() {
                     features={t.raw(`services.items.${card.key}.features`) as string[]}
                     href={`/services#${card.id}`}
                   />
-                </ScrollReveal>
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
           </div>
         </section>
 
@@ -131,48 +133,7 @@ function HomePageContent() {
               </p>
             </ScrollReveal>
 
-            <div className="steps-grid-connected">
-              {howWeWorkSteps.map((step, i) => {
-                const Icon = howWeWorkIcons[i] || Compass;
-                return (
-                  <ScrollReveal key={step.title} delay={i * 75} style={{ position: 'relative', zIndex: 1 }}>
-                    <div
-                      className="tech-card"
-                      style={{
-                        padding: '1.85rem',
-                        height: '100%',
-                        borderRadius: 'var(--radius-xl)',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: '1rem',
-                      }}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                        <div className="icon-box">
-                          <Icon size={22} aria-hidden="true" />
-                        </div>
-                        <span
-                          style={{
-                            fontSize: '0.8rem',
-                            fontWeight: 800,
-                            color: 'var(--brand-primary)',
-                            letterSpacing: '0.08em',
-                          }}
-                        >
-                          0{i + 1}
-                        </span>
-                      </div>
-                      <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
-                        {step.title}
-                      </h3>
-                      <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.65, margin: 0 }}>
-                        {step.description}
-                      </p>
-                    </div>
-                  </ScrollReveal>
-                );
-              })}
-            </div>
+            <HowWeWorkGrid steps={howWeWorkSteps} />
           </div>
         </section>
 
@@ -292,7 +253,8 @@ function HomePageContent() {
 
                 {/* Founder initials grid */}
                 <div style={{ position: 'relative', zIndex: 1 }}>
-                  <div
+                  <Stagger
+                    staggerDelay={0.05}
                     style={{
                       display: 'grid',
                       gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
@@ -304,9 +266,10 @@ function HomePageContent() {
                     {teamMembers.map((member) => {
                       const initials = member.name.split(/\s+/).map((part) => part[0]).join('').toUpperCase();
                       return (
-                        <div key={member.name} style={{ textAlign: 'center' }}>
+                        <StaggerItem key={member.name} className="team-avatar-card" style={{ textAlign: 'center' }}>
                           <div
                             aria-hidden="true"
+                            className="team-avatar-badge"
                             style={{
                               width: '64px',
                               height: '64px',
@@ -326,15 +289,21 @@ function HomePageContent() {
                           <span style={{ fontSize: '0.72rem', color: 'var(--text-primary)', fontWeight: 700, display: 'block' }}>
                             {member.name}
                           </span>
-                        </div>
+                        </StaggerItem>
                       );
                     })}
-                  </div>
+                  </Stagger>
                   <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
                     <span style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
-                      {isAm
-                        ? '4 የሶፍትዌር ኢንጂነሪንግ · 4 የኮምፒውተር ሳይንስ'
-                        : '4 Software Engineering · 4 Computer Science'}
+                      {isAm ? (
+                        <>
+                          <CountUp value={4} /> የሶፍትዌር ኢንጂነሪንግ · <CountUp value={4} /> የኮምፒውተር ሳይንስ
+                        </>
+                      ) : (
+                        <>
+                          <CountUp value={4} /> Software Engineering · <CountUp value={4} /> Computer Science
+                        </>
+                      )}
                     </span>
                   </div>
                 </div>
@@ -349,76 +318,12 @@ function HomePageContent() {
         <section id="cta-banner" className="section" style={{ padding: 'clamp(3rem, 5vw, 5rem) 0' }}>
           <div className="container-wide">
             <ScrollReveal>
-              <div
-                style={{
-                  background: 'linear-gradient(135deg, #071428 0%, #0F2D6B 65%, #1A3F86 100%)',
-                  border: '1px solid rgba(251, 191, 36, 0.3)',
-                  borderRadius: 'var(--radius-2xl)',
-                  padding: 'clamp(2.5rem, 5vw, 4.5rem)',
-                  textAlign: 'center',
-                  boxShadow: '0 20px 50px -10px rgba(7, 20, 40, 0.35)',
-                  position: 'relative',
-                  overflow: 'hidden',
-                }}
-              >
-                {/* Decorative navy curve & gold swoosh */}
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 400 320"
-                  fill="none"
-                  preserveAspectRatio="none"
-                  style={{
-                    position: 'absolute',
-                    top: 0,
-                    right: 0,
-                    width: 'clamp(160px, 32vw, 360px)',
-                    height: '100%',
-                    pointerEvents: 'none',
-                    opacity: 0.9,
-                  }}
-                >
-                  <path d="M400 0 C310 75 265 170 120 320 L400 320 Z" fill="#14336B" />
-                  <path d="M400 175 C325 195 270 245 230 320 L400 320 Z" fill="#D97706" opacity="0.85" />
-                  <path d="M400 14 C305 100 235 195 135 320" stroke="#FBBF24" strokeWidth="3" strokeLinecap="round" />
-                </svg>
-
-                <div style={{ position: 'relative', zIndex: 1 }}>
-                  <h2
-                    style={{
-                      fontSize: 'clamp(2rem, 4.5vw, 3rem)',
-                      fontWeight: '900',
-                      color: '#ffffff',
-                      marginBottom: '1rem',
-                      letterSpacing: '-0.025em',
-                    }}
-                  >
-                    {t('cta.title')}
-                  </h2>
-                  <p
-                    style={{
-                      fontSize: '1.15rem',
-                      color: '#E2E8F0',
-                      maxWidth: '640px',
-                      margin: '0 auto 2.25rem',
-                      lineHeight: '1.7',
-                    }}
-                  >
-                    {t('cta.subtitle')}
-                  </p>
-                  <Link
-                    href="/contact"
-                    className="btn btn-primary btn-pill"
-                    id="cta-banner-btn"
-                    style={{
-                      fontSize: '1.05rem',
-                      padding: '0.95rem 2.5rem',
-                    }}
-                  >
-                    <span>{t('cta.button')}</span>
-                    <ArrowRight size={18} aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
+              <CtaBannerCard
+                title={t('cta.title')}
+                subtitle={t('cta.subtitle')}
+                buttonLabel={t('cta.button')}
+                buttonId="cta-banner-btn"
+              />
             </ScrollReveal>
           </div>
         </section>

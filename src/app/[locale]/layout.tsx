@@ -16,8 +16,8 @@ import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { MotionProvider } from '@/components/MotionProvider';
-import { PageTransition } from '@/components/PageTransition';
-import { localeAlternates, SITE_EMAIL, SITE_NAME, SITE_URL, siteName } from '@/lib/site';
+import { ScrollProgress } from '@/components/motion';
+import { localeAlternates, SITE_EMAIL, SITE_NAME, SITE_URL, SOCIAL_LINKS, siteName } from '@/lib/site';
 import '../globals.css';
 
 // Latin font — Plus Jakarta Sans for crisp modern agency typography
@@ -63,6 +63,7 @@ function localBusinessJsonLd(locale: string) {
       },
     },
     availableLanguage: ['English', 'Amharic'],
+    sameAs: SOCIAL_LINKS.map((item) => item.href),
   };
 }
 
@@ -138,6 +139,11 @@ export default async function LocaleLayout({ children, params }: Props) {
     >
       <head>
         <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('kd-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`,
+          }}
+        />
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd(locale)) }}
         />
@@ -145,8 +151,11 @@ export default async function LocaleLayout({ children, params }: Props) {
       <body className="antialiased">
         <ThemeProvider>
           <MotionProvider>
+            <ScrollProgress />
             <NextIntlClientProvider messages={messages}>
-              <PageTransition>{children}</PageTransition>
+              <div key={locale} className="locale-fade-in">
+                {children}
+              </div>
             </NextIntlClientProvider>
           </MotionProvider>
         </ThemeProvider>

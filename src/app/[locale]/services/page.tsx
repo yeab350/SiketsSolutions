@@ -15,6 +15,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
 import ScrollReveal from '@/components/ScrollReveal';
+import CtaBannerCard from '@/components/home/CtaBannerCard';
 import { ServiceIcon } from '@/components/ServiceIcon';
 import { localeAlternates, siteName } from '@/lib/site';
 
@@ -188,49 +189,16 @@ function ServicesPageContent() {
         {/* Bottom CTA */}
         <section className="section" style={{ padding: 'clamp(3rem, 5vw, 5rem) 0' }}>
           <div className="container-wide">
-            <div
-              style={{
-                background: 'linear-gradient(135deg, #071428 0%, #0F2D6B 70%, #1A3F86 100%)',
-                border: '1px solid rgba(251, 191, 36, 0.3)',
-                borderRadius: 'var(--radius-2xl)',
-                padding: 'clamp(2.5rem, 5vw, 4.25rem)',
-                textAlign: 'center',
-                boxShadow: '0 20px 50px -10px rgba(7, 20, 40, 0.35)',
-                position: 'relative',
-                overflow: 'hidden',
-              }}
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 400 280"
-                fill="none"
-                preserveAspectRatio="none"
-                style={{ position: 'absolute', top: 0, right: 0, width: 'clamp(160px, 30vw, 340px)', height: '100%', pointerEvents: 'none', opacity: 0.9 }}
-              >
-                <path d="M400 0 C310 65 265 150 120 280 L400 280 Z" fill="#14336B" />
-                <path d="M400 155 C325 175 270 220 230 280 L400 280 Z" fill="#D97706" opacity="0.85" />
-                <path d="M400 12 C305 90 235 175 135 280" stroke="#FBBF24" strokeWidth="3" strokeLinecap="round" />
-              </svg>
-              <div style={{ position: 'relative', zIndex: 1 }}>
-                <h2 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.5rem)', fontWeight: '800', color: '#ffffff', marginBottom: '1rem' }}>
-                  {isAm ? 'የትኛው አገልግሎት እንደሚያስፈልግዎ እርግጠኛ አይደሉም?' : 'Not sure which service you need?'}
-                </h2>
-                <p style={{ color: '#E2E8F0', fontSize: '1.05rem', marginBottom: '2rem' }}>
-                  {isAm
-                    ? 'ስለ ቢዝነስዎ ይንገሩን — ትክክለኛውን መነሻ እናማክርዎታለን።'
-                    : "Tell us about your business and we'll recommend the right starting point."}
-                </p>
-                <Link
-                  href="/contact"
-                  className="btn btn-primary btn-pill"
-                  id="services-bottom-cta"
-                  style={{ padding: '0.9rem 2.2rem' }}
-                >
-                  <span>{isAm ? 'ያናግሩን' : 'Talk to us'}</span>
-                  <ArrowRight size={18} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
+            <CtaBannerCard
+              title={isAm ? 'የትኛው አገልግሎት እንደሚያስፈልግዎ እርግጠኛ አይደሉም?' : 'Not sure which service you need?'}
+              subtitle={
+                isAm
+                  ? 'ስለ ቢዝነስዎ ይንገሩን — ትክክለኛውን መነሻ እናማክርዎታለን።'
+                  : "Tell us about your business and we'll recommend the right starting point."
+              }
+              buttonLabel={isAm ? 'ያናግሩን' : 'Talk to us'}
+              buttonId="services-bottom-cta"
+            />
           </div>
         </section>
       </main>

@@ -55,7 +55,7 @@ function TeamMemberCard({ index }: { index: number }) {
   return (
     <ScrollReveal delay={index * 50}>
       <div
-        className="tech-card"
+        className="tech-card team-avatar-card"
         style={{
           padding: '2.25rem 1.75rem',
           textAlign: 'center',
@@ -65,6 +65,7 @@ function TeamMemberCard({ index }: { index: number }) {
       >
         <div
           aria-hidden="true"
+          className="team-avatar-badge"
           style={{
             width: '88px',
             height: '88px',

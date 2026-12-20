@@ -14,6 +14,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Mail, MapPin } from 'lucide-react';
 import { SITE_EMAIL } from '@/lib/site';
 import Logo from './Logo';
+import SocialLinks from './SocialLinks';
 
 export default function Footer() {
   const t = useTranslations();
@@ -49,9 +50,10 @@ export default function Footer() {
             <Link href="/" aria-label="Siket Solutions home">
               <Logo variant="dark" style={{ height: '34px', width: 'auto' }} />
             </Link>
-            <p style={{ color: '#CBD5E1', fontSize: '0.95rem', lineHeight: '1.65', marginTop: '1rem', maxWidth: '260px' }}>
+            <p style={{ color: '#CBD5E1', fontSize: '0.95rem', lineHeight: '1.65', marginTop: '1rem', marginBottom: '1.25rem', maxWidth: '260px' }}>
               {t('footer.tagline')}
             </p>
+            <SocialLinks variant="footer" />
           </div>
 
           {/* Nav links */}

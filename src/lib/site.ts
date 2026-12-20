@@ -12,6 +12,24 @@ const rawSiteUrl =
 export const SITE_URL = rawSiteUrl.replace(/\/+$/, '');
 export const SITE_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || 'siketssolutions@gmail.com';
 
+export const SOCIAL_LINKS = [
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    href: 'https://www.instagram.com/siket_solutions',
+  },
+  {
+    id: 'tiktok',
+    label: 'TikTok',
+    href: 'https://www.tiktok.com/@siket_solutions',
+  },
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/siket-solutions/',
+  },
+] as const;
+
 export const SITE_NAME = {
   en: 'Siket Solutions',
   am: 'ስኬት ሶሉሽንስ',

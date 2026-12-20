@@ -9,6 +9,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
 import ScrollReveal from '@/components/ScrollReveal';
+import SocialLinks from '@/components/SocialLinks';
 import { SITE_EMAIL } from '@/lib/site';
 
 const MAILTO_FALLBACK = `mailto:${SITE_EMAIL}?subject=Contact%20Siket%20Solutions`;
@@ -311,6 +312,13 @@ export default function ContactPage() {
                           {t('location.address')}
                         </p>
                       </div>
+                    </div>
+
+                    <div style={{ paddingTop: '1rem', borderTop: '1px solid var(--border-color)' }}>
+                      <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.75rem' }}>
+                        {isAm ? 'ማህበራዊ ገጾች' : 'Follow us'}
+                      </div>
+                      <SocialLinks variant="card" />
                     </div>
                   </div>
                 </ScrollReveal>

@@ -6,7 +6,9 @@
 
 import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { Check, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { m, useReducedMotion } from 'framer-motion';
+import { MOTION_EASE, MOTION_VIEWPORT } from '@/components/motion';
 import { ServiceIcon } from '@/components/ServiceIcon';
 
 interface ServiceCardProps {
@@ -28,10 +30,11 @@ export default function ServiceCard({
 }: ServiceCardProps) {
   const locale = useLocale();
   const isAm = locale === 'am';
+  const prefersReduced = useReducedMotion();
 
   return (
     <div
-      className="tech-card"
+      className="tech-card service-card"
       style={{
         padding: '1.85rem',
         height: '100%',
@@ -116,7 +119,26 @@ export default function ServiceCard({
                 fontWeight: 500,
               }}
             >
-              <Check size={16} color="var(--brand-primary)" strokeWidth={2.5} aria-hidden="true" style={{ flexShrink: 0 }} />
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="var(--brand-primary)"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                style={{ flexShrink: 0 }}
+              >
+                <m.path
+                  d="M20 6 9 17l-5-5"
+                  initial={prefersReduced ? false : { pathLength: 0, opacity: 0.4 }}
+                  whileInView={prefersReduced ? undefined : { pathLength: 1, opacity: 1 }}
+                  viewport={MOTION_VIEWPORT}
+                  transition={{ duration: 0.45, delay: 0.1 + idx * 0.08, ease: MOTION_EASE }}
+                />
+              </svg>
               <span>{feat}</span>
             </div>
           ))}

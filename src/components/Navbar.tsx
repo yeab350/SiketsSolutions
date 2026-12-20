@@ -17,6 +17,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Sun, Moon, ArrowRight } from 'lucide-react';
 import { m, AnimatePresence } from 'framer-motion';
 import { useTheme } from './ThemeProvider';
+import { SlidingUnderline } from './motion';
 import Logo from './Logo';
 
 interface NavLink {
@@ -44,9 +45,10 @@ export default function Navbar() {
     { href: '/contact', label: t('contact'), id: 'nav-contact' },
   ];
 
-  // Add shadow on scroll
+  // Shrink header + blur + shadow after 24px of scroll
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 8);
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -91,19 +93,19 @@ export default function Navbar() {
                     key={link.id}
                     id={link.id}
                     href={link.href}
-                    className="nav-link-animated"
-                    data-active={active}
                     style={{
+                      position: 'relative',
                       padding: '0.5rem 0.85rem',
                       borderRadius: '0.5rem',
                       fontSize: '0.92rem',
                       fontWeight: active ? '700' : '500',
                       color: active ? 'var(--brand-primary)' : 'var(--text-primary)',
-                      transition: 'color 0.2s',
+                      transition: 'color 0.2s ease',
                       display: 'block',
                     }}
                   >
                     {link.label}
+                    {active && <SlidingUnderline />}
                   </Link>
                 );
               })}
@@ -164,7 +166,7 @@ export default function Navbar() {
               {/* Theme toggle — Round navy/gold pill */}
               <button
                 id="theme-toggle"
-                onClick={toggleTheme}
+                onClick={() => toggleTheme()}
                 aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
                 style={{
                   width: '38px',
