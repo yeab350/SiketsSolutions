@@ -1,13 +1,7 @@
 /** Shared brand constants for Siket Solutions. */
 import type { Metadata } from 'next';
 
-const rawSiteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : 'https://siketssolutions.vercel.app');
+const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://siketsolutions.com';
 
 export const SITE_URL = rawSiteUrl.replace(/\/+$/, '');
 export const SITE_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || 'siketssolutions@gmail.com';

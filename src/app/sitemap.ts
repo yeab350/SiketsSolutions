@@ -5,7 +5,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/site';
 
-const BASE_URL = SITE_URL || 'https://siketssolutions.vercel.app';
+const BASE_URL = SITE_URL || 'https://siketsolutions.com';
 const locales = ['en', 'am'] as const;
 const pages = ['', '/services', '/portfolio', '/about', '/contact'] as const;
 
