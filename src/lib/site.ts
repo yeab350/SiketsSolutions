@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://siketsolutions.com';
 
 export const SITE_URL = rawSiteUrl.replace(/\/+$/, '');
-export const SITE_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || 'siketssolutions@gmail.com';
+export const SITE_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || 'info@siketsolutions.com';
 export const GOOGLE_BUSINESS_PROFILE_URL =
   process.env.NEXT_PUBLIC_GOOGLE_BUSINESS_PROFILE_URL?.trim() || '';
 
