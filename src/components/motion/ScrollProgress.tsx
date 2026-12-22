@@ -25,7 +25,7 @@ export function ScrollProgress() {
         background: 'linear-gradient(90deg, #D97706 0%, #F59E0B 50%, #FBBF24 100%)',
         transformOrigin: '0% 50%',
         scaleX: scrollYProgress,
-        zIndex: 70,
+        zIndex: 110,
         pointerEvents: 'none',
       }}
     />

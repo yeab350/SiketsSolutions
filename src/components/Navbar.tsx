@@ -1,5 +1,5 @@
 /**
- * Navbar — Sticky top navigation.
+ * Navbar — Sticky top navigation bar.
  * Uses next-intl's Link and routing for proper locale-aware navigation.
  * Features:
  *  - Logo
@@ -7,7 +7,7 @@
  *  - Language switcher (EN / አማ)
  *  - Dark mode toggle
  *  - Mobile hamburger menu
- *  - Scroll-based shadow effect
+ *  - Subtle bottom shadow at top, stronger shadow while scrolled
  */
 'use client';
 
@@ -45,9 +45,9 @@ export default function Navbar() {
     { href: '/contact', label: t('contact'), id: 'nav-contact' },
   ];
 
-  // Shrink header + blur + shadow after 24px of scroll
+  // Strengthen header shadow once page is scrolled
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    const handleScroll = () => setIsScrolled(window.scrollY > 8);
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -260,7 +260,7 @@ export default function Navbar() {
       <div
         className={`mobile-menu ${isMobileOpen ? 'open' : ''}`}
         aria-hidden={!isMobileOpen}
-        style={{ paddingTop: '72px' }}
+        style={{ paddingTop: '76px' }}
       >
         <div className="container" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', paddingTop: '2rem' }}>
           {navLinks.map((link, idx) => (

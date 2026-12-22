@@ -36,21 +36,16 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="footer" style={{ padding: '4rem 0 2rem' }}>
+    <footer className="footer">
       <div className="container-wide">
         {/* Top section */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-          gap: '3rem',
-          marginBottom: '3rem',
-        }}>
+        <div className="footer-grid">
           {/* Brand column */}
           <div>
             <Link href="/" aria-label="Siket Solutions home">
-              <Logo variant="dark" style={{ height: '34px', width: 'auto' }} />
+              <Logo variant="auto" style={{ height: '28px', width: 'auto' }} />
             </Link>
-            <p style={{ color: '#CBD5E1', fontSize: '0.95rem', lineHeight: '1.65', marginTop: '1rem', marginBottom: '1.25rem', maxWidth: '260px' }}>
+            <p className="footer-tagline">
               {t('footer.tagline')}
             </p>
             <SocialLinks variant="footer" />
@@ -58,14 +53,14 @@ export default function Footer() {
 
           {/* Nav links */}
           <div>
-            <h3 style={{ color: '#FBBF24', fontSize: '0.85rem', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '1.25rem' }}>
+            <h3 className="footer-heading">
               {locale === 'am' ? 'ገጾች' : 'Navigation'}
             </h3>
             <nav aria-label="Footer navigation">
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+              <ul className="footer-list">
                 {navLinks.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} style={{ color: '#CBD5E1', fontSize: '0.95rem', transition: 'color 0.2s' }}>
+                    <Link href={link.href} className="footer-link">
                       {link.label}
                     </Link>
                   </li>
@@ -76,23 +71,23 @@ export default function Footer() {
 
           {/* Contact info */}
           <div>
-            <h3 style={{ color: '#FBBF24', fontSize: '0.85rem', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '1.25rem' }}>
+            <h3 className="footer-heading">
               {t('contact.channels.title')}
             </h3>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+            <ul className="footer-list" style={{ gap: '0.45rem' }}>
               {contactEmail && (
                 <li>
                   <a
                     href={`mailto:${contactEmail}`}
-                    style={{ color: '#CBD5E1', fontSize: '0.95rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+                    className="footer-link footer-meta-item"
                   >
-                    <Mail size={16} color="#FBBF24" aria-hidden="true" />
+                    <Mail size={15} className="footer-icon" aria-hidden="true" />
                     <span>{contactEmail}</span>
                   </a>
                 </li>
               )}
-              <li style={{ color: '#CBD5E1', fontSize: '0.95rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
-                <MapPin size={16} color="#FBBF24" aria-hidden="true" />
+              <li className="footer-meta-item">
+                <MapPin size={15} className="footer-icon" aria-hidden="true" />
                 <span>{locale === 'am' ? 'አዲስ አበባ፣ ኢትዮጵያ' : 'Addis Ababa, Ethiopia'}</span>
               </li>
             </ul>
@@ -100,26 +95,16 @@ export default function Footer() {
 
           {/* Language switcher column */}
           <div>
-            <h3 style={{ color: '#FBBF24', fontSize: '0.85rem', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '1.25rem' }}>
+            <h3 className="footer-heading">
               {t('common.language')}
             </h3>
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
+            <div style={{ display: 'flex', gap: '0.45rem' }}>
               {(['en', 'am'] as const).map((loc) => (
                 <button
                   key={loc}
                   id={`footer-lang-${loc}`}
                   onClick={() => switchLocale(loc)}
-                  style={{
-                    padding: '0.5rem 1rem',
-                    borderRadius: '0.5rem',
-                    fontSize: '0.88rem',
-                    fontWeight: '700',
-                    background: locale === loc ? '#FBBF24' : 'rgba(255,255,255,0.08)',
-                    color: locale === loc ? '#0F2D6B' : '#E2E8F0',
-                    border: `1.5px solid ${locale === loc ? '#FBBF24' : 'rgba(255,255,255,0.18)'}`,
-                    cursor: 'pointer',
-                    transition: 'all 0.2s',
-                  }}
+                  className={`footer-lang-btn${locale === loc ? ' is-active' : ''}`}
                 >
                   {loc === 'en' ? 'English' : 'አማርኛ'}
                 </button>
@@ -129,16 +114,8 @@ export default function Footer() {
         </div>
 
         {/* Divider */}
-        <div style={{
-          borderTop: '1px solid rgba(255,255,255,0.12)',
-          paddingTop: '1.5rem',
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: '1rem',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}>
-          <p style={{ color: '#94A3B8', fontSize: '0.9rem', margin: 0 }}>
+        <div className="footer-divider">
+          <p className="footer-copyright">
             {t('footer.copyright')}
           </p>
         </div>
