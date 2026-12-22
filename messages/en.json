@@ -96,11 +96,11 @@
       {"id": "hasset", "name": "Hasset Meseret", "role": "Team Member", "responsibility": "Project Manager"},
       {"id": "arsema", "name": "Arsema Ketema", "role": "Team Member"},
       {"id": "fasika", "name": "Fasika Lemma", "role": "Team Member", "responsibility": "Technical Lead"},
-      {"id": "noah", "name": "Noah Samuel", "role": "Team Member"},
+      {"id": "noah", "name": "Noah Samuel", "role": "Team Member", "responsibility": "Social Media Manager"},
       {"id": "redeat", "name": "Redeat Ephrem", "role": "Team Member", "responsibility": "Business Lead"},
       {"id": "fenet", "name": "Fenet Desta", "role": "Team Member"},
       {"id": "yeab", "name": "Yeab Tsegaye", "role": "Team Member", "responsibility": "Finance Manager"},
-      {"id": "stefan", "name": "Stefan Stefanian", "role": "Team Member"}
+      {"id": "stefan", "name": "Stefan Stefanian", "role": "Team Member", "responsibility": "UI/UX Designer"}
     ]
   },
   "howWeWork": {

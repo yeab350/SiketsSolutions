@@ -67,11 +67,11 @@
       {"id": "hasset", "name": "ሐሴት መሠረት", "role": "የቡድን አባል", "responsibility": "የፕሮጀክት ሥራ አስኪያጅ"},
       {"id": "arsema", "name": "አርሴማ ከተማ", "role": "የቡድን አባል"},
       {"id": "fasika", "name": "ፋሲካ ለማ", "role": "የቡድን አባል", "responsibility": "የቴክኒክ መሪ"},
-      {"id": "noah", "name": "ኖህ ሳሙኤል", "role": "የቡድን አባል"},
+      {"id": "noah", "name": "ኖህ ሳሙኤል", "role": "የቡድን አባል", "responsibility": "የማህበራዊ ሚዲያ ሥራ አስኪያጅ"},
       {"id": "redeat", "name": "ረድኤት ኤፍሬም", "role": "የቡድን አባል", "responsibility": "የቢዝነስ መሪ"},
-      {"id": "fenet", "name": "ፈነት ደስታ", "role": "የቡድን አባል"},
+      {"id": "fenet", "name": "ፌኔት ደስታ", "role": "የቡድን አባል"},
       {"id": "yeab", "name": "የአብ ፀጋዬ", "role": "የቡድን አባል", "responsibility": "የፋይናንስ ሥራ አስኪያጅ"},
-      {"id": "stefan", "name": "ስቴፋን ስቴፋኒያን", "role": "የቡድን አባል"}
+      {"id": "stefan", "name": "ስቴፋን ስቴፋኒያን", "role": "የቡድን አባል", "responsibility": "UI/UX ዲዛይነር"}
     ]
   },
   "howWeWork": {
