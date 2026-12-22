@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540" fill="none">
+  <defs>
+    <linearGradient id="bg-glow" x1="0" y1="0" x2="800" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F2D6B" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="hero-grad" x1="128" y1="128" x2="672" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071428"/>
+      <stop offset="55%" stop-color="#0F2D6B"/>
+      <stop offset="100%" stop-color="#1A3F86"/>
+    </linearGradient>
+    <linearGradient id="gold-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="lid-grad" x1="100" y1="70" x2="700" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0B1220"/>
+    </linearGradient>
+    <linearGradient id="base-grad" x1="56" y1="432" x2="744" y2="462" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CBD5E1"/>
+      <stop offset="50%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#071428" flood-opacity="0.24"/>
+    </filter>
+    <filter id="card-shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#071428" flood-opacity="0.2"/>
+    </filter>
+    <clipPath id="screen-clip">
+      <rect x="122" y="96" width="556" height="318" rx="8"/>
+    </clipPath>
+  </defs>
+
+  <!-- Ambient decorative shapes -->
+  <circle cx="132" cy="112" r="78" fill="#F59E0B" fill-opacity="0.16"/>
+  <circle cx="678" cy="402" r="92" fill="#0F2D6B" fill-opacity="0.14"/>
+  <rect x="64" y="64" width="672" height="412" rx="32" fill="url(#bg-glow)" stroke="#0F2D6B" stroke-opacity="0.1"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="400" cy="466" rx="318" ry="18" fill="#071428" fill-opacity="0.2"/>
+
+  <!-- Laptop frame -->
+  <g filter="url(#soft-shadow)">
+    <rect x="104" y="78" width="592" height="354" rx="18" fill="url(#lid-grad)" stroke="#334155" stroke-width="2"/>
+    <circle cx="400" cy="88" r="3" fill="#475569"/>
+
+    <!-- Browser viewport -->
+    <g clip-path="url(#screen-clip)">
+      <rect x="122" y="96" width="556" height="318" fill="#F8FAFC"/>
+
+      <!-- Browser chrome bar -->
+      <rect x="122" y="96" width="556" height="32" fill="#E2E8F0"/>
+      <circle cx="140" cy="112" r="4.5" fill="#F59E0B"/>
+      <circle cx="155" cy="112" r="4.5" fill="#CBD5E1"/>
+      <circle cx="170" cy="112" r="4.5" fill="#94A3B8"/>
+      <rect x="196" y="103" width="290" height="18" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <circle cx="209" cy="112" r="3.2" fill="#0F2D6B" fill-opacity="0.45"/>
+      <rect x="219" y="109.5" width="128" height="5" rx="2.5" fill="#94A3B8" fill-opacity="0.6"/>
+
+      <!-- Site navigation bar -->
+      <rect x="122" y="128" width="556" height="36" fill="#FFFFFF"/>
+      <line x1="122" y1="164" x2="678" y2="164" stroke="#E2E8F0" stroke-width="1"/>
+      <rect x="148" y="139" width="20" height="14" rx="4" fill="#0F2D6B"/>
+      <circle cx="163" cy="143" r="3" fill="#FBBF24"/>
+      <rect x="174" y="143" width="54" height="6" rx="3" fill="#0F2D6B"/>
+      <rect x="448" y="144" width="32" height="4" rx="2" fill="#64748B"/>
+      <rect x="492" y="144" width="36" height="4" rx="2" fill="#64748B"/>
+      <rect x="540" y="144" width="32" height="4" rx="2" fill="#64748B"/>
+      <rect x="588" y="137" width="66" height="18" rx="9" fill="url(#gold-grad)"/>
+
+      <!-- Website hero banner -->
+      <rect x="146" y="180" width="508" height="132" rx="14" fill="url(#hero-grad)"/>
+      <circle cx="592" cy="246" r="56" fill="#F59E0B" fill-opacity="0.2"/>
+      <path d="M524 312 C560 250 612 204 654 184 L654 312 Z" fill="#1E40AF" fill-opacity="0.35"/>
+      <rect x="174" y="204" width="84" height="14" rx="7" fill="#FBBF24" fill-opacity="0.22" stroke="#FBBF24" stroke-opacity="0.6"/>
+      <rect x="174" y="229" width="224" height="14" rx="4" fill="#FFFFFF"/>
+      <rect x="174" y="250" width="168" height="12" rx="4" fill="#FBBF24"/>
+      <rect x="174" y="272" width="194" height="6" rx="3" fill="#CBD5E1" fill-opacity="0.8"/>
+      <rect x="174" y="284" width="142" height="6" rx="3" fill="#CBD5E1" fill-opacity="0.55"/>
+      <rect x="496" y="206" width="132" height="86" rx="10" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.25"/>
+      <rect x="510" y="222" width="52" height="8" rx="4" fill="#FBBF24"/>
+      <rect x="510" y="238" width="96" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.75"/>
+      <rect x="510" y="252" width="76" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.5"/>
+      <rect x="510" y="268" width="44" height="12" rx="6" fill="url(#gold-grad)"/>
+
+      <!-- 3 Feature cards inside page -->
+      <rect x="146" y="328" width="158" height="72" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <rect x="160" y="342" width="24" height="24" rx="6" fill="#FEF3C7"/>
+      <circle cx="172" cy="354" r="5" fill="#D97706"/>
+      <rect x="192" y="346" width="84" height="7" rx="3.5" fill="#0F2D6B"/>
+      <rect x="192" y="359" width="60" height="5" rx="2.5" fill="#94A3B8"/>
+      <rect x="160" y="378" width="122" height="5" rx="2.5" fill="#CBD5E1"/>
+
+      <rect x="321" y="328" width="158" height="72" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <rect x="335" y="342" width="24" height="24" rx="6" fill="#DBEAFE"/>
+      <rect x="342" y="349" width="10" height="10" rx="2" fill="#0F2D6B"/>
+      <rect x="367" y="346" width="78" height="7" rx="3.5" fill="#0F2D6B"/>
+      <rect x="367" y="359" width="64" height="5" rx="2.5" fill="#94A3B8"/>
+      <rect x="335" y="378" width="126" height="5" rx="2.5" fill="#CBD5E1"/>
+
+      <rect x="496" y="328" width="158" height="72" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <rect x="510" y="342" width="24" height="24" rx="6" fill="#FEF3C7"/>
+      <path d="M517 357 L522 351 L527 357" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="542" y="346" width="82" height="7" rx="3.5" fill="#0F2D6B"/>
+      <rect x="542" y="359" width="54" height="5" rx="2.5" fill="#94A3B8"/>
+      <rect x="510" y="378" width="118" height="5" rx="2.5" fill="#CBD5E1"/>
+    </g>
+  </g>
+
+  <!-- Laptop aluminum base -->
+  <path d="M60 432 H740 L726 452 C723 456 717 458 712 458 H88 C83 458 77 456 74 452 Z" fill="url(#base-grad)"/>
+  <rect x="348" y="432" width="104" height="9" rx="4" fill="#94A3B8"/>
+
+  <!-- Floating code badge -->
+  <g filter="url(#card-shadow)">
+    <rect x="56" y="210" width="96" height="56" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <path d="M88 228 L76 238 L88 248" stroke="#0F2D6B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M120 228 L132 238 L120 248" stroke="#D97706" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M108 225 L100 251" stroke="#0F2D6B" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Floating responsive mobile chip -->
+  <g filter="url(#card-shadow)">
+    <rect x="646" y="138" width="96" height="154" rx="18" fill="#0F2D6B" stroke="#FBBF24" stroke-width="2.5"/>
+    <rect x="656" y="152" width="76" height="126" rx="10" fill="#FFFFFF"/>
+    <rect x="678" y="144" width="32" height="4" rx="2" fill="#1E3A8A"/>
+    <rect x="665" y="164" width="58" height="36" rx="6" fill="#0F2D6B"/>
+    <circle cx="712" cy="174" r="6" fill="#FBBF24"/>
+    <rect x="665" y="210" width="44" height="6" rx="3" fill="#0F2D6B"/>
+    <rect x="665" y="222" width="56" height="5" rx="2.5" fill="#94A3B8"/>
+    <rect x="665" y="233" width="48" height="5" rx="2.5" fill="#CBD5E1"/>
+    <rect x="665" y="248" width="58" height="18" rx="9" fill="url(#gold-grad)"/>
+  </g>
+</svg>

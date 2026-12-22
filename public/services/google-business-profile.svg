@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540" fill="none">
+  <defs>
+    <linearGradient id="map-bg" x1="0" y1="0" x2="800" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F2D6B" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="pin-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <filter id="gmb-shadow" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#071428" flood-opacity="0.22"/>
+    </filter>
+    <clipPath id="map-clip">
+      <rect x="86" y="84" width="628" height="372" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer rounded panel -->
+  <rect x="64" y="64" width="672" height="412" rx="32" fill="url(#map-bg)" stroke="#0F2D6B" stroke-opacity="0.1"/>
+
+  <!-- Stylized generic city map canvas -->
+  <g filter="url(#gmb-shadow)">
+    <g clip-path="url(#map-clip)">
+      <rect x="86" y="84" width="628" height="372" fill="#EEF2F7"/>
+
+      <!-- Park blocks -->
+      <rect x="112" y="108" width="124" height="84" rx="14" fill="#DCE8DF"/>
+      <rect x="492" y="316" width="188" height="114" rx="16" fill="#DCE8DF"/>
+      <circle cx="164" cy="364" r="54" fill="#DCE8DF"/>
+
+      <!-- Map building blocks -->
+      <rect x="268" y="106" width="96" height="62" rx="8" fill="#E2E8F0"/>
+      <rect x="386" y="106" width="128" height="76" rx="8" fill="#E2E8F0"/>
+      <rect x="546" y="104" width="136" height="92" rx="8" fill="#E2E8F0"/>
+      <rect x="112" y="220" width="124" height="92" rx="8" fill="#E2E8F0"/>
+      <rect x="268" y="218" width="112" height="96" rx="8" fill="#E2E8F0"/>
+      <rect x="410" y="216" width="98" height="78" rx="8" fill="#E2E8F0"/>
+      <rect x="268" y="346" width="132" height="84" rx="8" fill="#E2E8F0"/>
+
+      <!-- Generic roads -->
+      <path d="M86 200 H714" stroke="#FFFFFF" stroke-width="18"/>
+      <path d="M86 328 H714" stroke="#FFFFFF" stroke-width="14"/>
+      <path d="M250 84 V456" stroke="#FFFFFF" stroke-width="16"/>
+      <path d="M398 84 V456" stroke="#FFFFFF" stroke-width="12"/>
+      <path d="M524 84 V456" stroke="#FFFFFF" stroke-width="16"/>
+      <path d="M126 456 Q270 300 412 216 T714 134" stroke="#0F2D6B" stroke-opacity="0.22" stroke-width="8" stroke-dasharray="12 10" stroke-linecap="round"/>
+
+      <!-- Highlighted route line to pin -->
+      <path d="M250 328 L250 200 L524 200" stroke="#0F2D6B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="250" cy="328" r="9" fill="#0F2D6B" stroke="#FFFFFF" stroke-width="3"/>
+
+      <!-- Minor map pins -->
+      <circle cx="174" cy="148" r="7" fill="#0F2D6B" fill-opacity="0.55" stroke="#FFFFFF" stroke-width="2"/>
+      <circle cx="628" cy="370" r="7" fill="#0F2D6B" fill-opacity="0.55" stroke="#FFFFFF" stroke-width="2"/>
+    </g>
+    <rect x="86" y="84" width="628" height="372" rx="24" stroke="#CBD5E1" stroke-width="2"/>
+  </g>
+
+  <!-- Main gold location pin with pulse rings -->
+  <circle cx="524" cy="200" r="46" fill="#F59E0B" fill-opacity="0.18"/>
+  <circle cx="524" cy="200" r="28" fill="#F59E0B" fill-opacity="0.28"/>
+  <ellipse cx="524" cy="204" rx="18" ry="7" fill="#071428" fill-opacity="0.24"/>
+  <path d="M524 114 C495 114 474 136 474 162 C474 196 524 204 524 204 C524 204 574 196 574 162 C574 136 553 114 524 114 Z" fill="url(#pin-grad)" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="524" cy="158" r="16" fill="#0F2D6B"/>
+  <circle cx="524" cy="158" r="6" fill="#FFFFFF"/>
+
+  <!-- Generic business listing card (no real Google logo/branding) -->
+  <g filter="url(#gmb-shadow)">
+    <rect x="116" y="136" width="292" height="278" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+
+    <!-- Card cover strip -->
+    <rect x="116" y="136" width="292" height="72" rx="20" fill="#0F2D6B"/>
+    <rect x="116" y="180" width="292" height="28" fill="#0F2D6B"/>
+    <circle cx="372" cy="172" r="26" fill="#FBBF24" fill-opacity="0.25"/>
+    <rect x="136" y="156" width="94" height="22" rx="11" fill="#FBBF24"/>
+    <circle cx="152" cy="167" r="4" fill="#0F2D6B"/>
+    <rect x="162" y="164" width="54" height="6" rx="3" fill="#0F2D6B"/>
+
+    <!-- Placeholder Business Name -->
+    <text x="138" y="238" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="19" font-weight="800" fill="#0F2D6B">Addis Roastery Café</text>
+    <text x="138" y="258" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="600" fill="#64748B">Coffee Shop · Bole, Addis Ababa</text>
+
+    <!-- Rating 4.9 + 5 gold stars -->
+    <text x="138" y="287" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="15" font-weight="800" fill="#0F2D6B">4.9</text>
+    <g transform="translate(170 274)" fill="#F59E0B">
+      <polygon points="8,0 10.4,5 16,5.6 11.8,9.4 13,15 8,12 3,15 4.2,9.4 0,5.6 5.6,5"/>
+      <polygon transform="translate(20 0)" points="8,0 10.4,5 16,5.6 11.8,9.4 13,15 8,12 3,15 4.2,9.4 0,5.6 5.6,5"/>
+      <polygon transform="translate(40 0)" points="8,0 10.4,5 16,5.6 11.8,9.4 13,15 8,12 3,15 4.2,9.4 0,5.6 5.6,5"/>
+      <polygon transform="translate(60 0)" points="8,0 10.4,5 16,5.6 11.8,9.4 13,15 8,12 3,15 4.2,9.4 0,5.6 5.6,5"/>
+      <polygon transform="translate(80 0)" points="8,0 10.4,5 16,5.6 11.8,9.4 13,15 8,12 3,15 4.2,9.4 0,5.6 5.6,5"/>
+    </g>
+    <text x="274" y="287" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="600" fill="#64748B">(128)</text>
+
+    <!-- Open status pill -->
+    <rect x="138" y="302" width="128" height="24" rx="12" fill="#FEF3C7"/>
+    <circle cx="152" cy="314" r="4" fill="#D97706"/>
+    <text x="163" y="318" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#92400E">Open · 8 AM – 8 PM</text>
+
+    <!-- Action pill buttons -->
+    <rect x="138" y="344" width="118" height="34" rx="17" fill="#0F2D6B"/>
+    <text x="197" y="366" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Directions</text>
+
+    <rect x="266" y="344" width="60" height="34" rx="17" fill="#F1F5F9" stroke="#CBD5E1"/>
+    <text x="296" y="366" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#0F2D6B">Call</text>
+
+    <rect x="334" y="344" width="54" height="34" rx="17" fill="#FEF3C7" stroke="#F59E0B"/>
+    <text x="361" y="366" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#92400E">Web</text>
+  </g>
+
+  <!-- Floating verified badge -->
+  <g filter="url(#gmb-shadow)">
+    <rect x="478" y="330" width="194" height="58" rx="16" fill="#0F2D6B" stroke="#FBBF24" stroke-width="2"/>
+    <circle cx="510" cy="359" r="15" fill="#FBBF24"/>
+    <path d="M503 359 L508 364 L517 354" stroke="#0F2D6B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="536" y="347" width="114" height="8" rx="4" fill="#FFFFFF"/>
+    <rect x="536" y="362" width="76" height="6" rx="3" fill="#CBD5E1"/>
+  </g>
+</svg>

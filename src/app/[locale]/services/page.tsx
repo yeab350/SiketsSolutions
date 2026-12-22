@@ -7,6 +7,7 @@
  *  - CTA to contact
  */
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { useTranslations, useLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
@@ -52,13 +53,61 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const services = [
-  { id: 'web-design', key: 'web' },
-  { id: 'app-dev', key: 'app' },
-  { id: 'gmb', key: 'gmb' },
-  { id: 'seo', key: 'seo' },
-  { id: 'analytics', key: 'analytics' },
-  { id: 'support', key: 'support' },
-];
+  {
+    id: 'web-design',
+    key: 'web',
+    image: '/services/web-development.svg',
+    alt: {
+      en: 'Laptop and browser mockup illustrating a clean, responsive website built with navy and gold branding',
+      am: 'ንጹህ እና ለሁሉም መሣሪያ የሚመች ድረ-ገጽን የሚያሳይ የላፕቶፕ እና ብራውዘር ሞክአፕ ምስል',
+    },
+  },
+  {
+    id: 'app-dev',
+    key: 'app',
+    image: '/services/mobile-apps.svg',
+    alt: {
+      en: 'Smartphone mockup illustrating a modern mobile app interface with cards, actions, and notifications',
+      am: 'ዘመናዊ የሞባይል መተግበሪያ ገጽታን ከካርዶች እና ማሳወቂያዎች ጋር የሚያሳይ የስልክ ሞክአፕ ምስል',
+    },
+  },
+  {
+    id: 'gmb',
+    key: 'gmb',
+    image: '/services/google-business-profile.svg',
+    alt: {
+      en: 'Generic city map with a gold location pin and a sample local business listing card showing star ratings',
+      am: 'የአካባቢ ካርታ፣ የአድራሻ ምልክት እና የደረጃ ኮከቦችን ያለው የቢዝነስ መገለጫ ካርድ የሚያሳይ ምስል',
+    },
+  },
+  {
+    id: 'seo',
+    key: 'seo',
+    image: '/services/local-seo.svg',
+    alt: {
+      en: 'Local search visibility dashboard showing rising rankings, a search bar, and a gold growth chart',
+      am: 'እያደገ ያለ የአካባቢ ፍለጋ ደረጃን እና የዕድገት ግራፍን የሚያሳይ ዳሽቦርድ ምስል',
+    },
+  },
+  {
+    id: 'analytics',
+    key: 'analytics',
+    image: '/services/analytics-reporting.svg',
+    alt: {
+      en: 'Analytics and reporting dashboard illustration with KPI cards, trend line chart, and donut breakdown',
+      am: 'የKPI ካርዶችን፣ የትንታኔ መስመር ግራፍን እና የሪፖርት ክፍፍልን የሚያሳይ ዳሽቦርድ ምስል',
+    },
+  },
+  {
+    id: 'support',
+    key: 'support',
+    image: '/services/maintenance-support.svg',
+    alt: {
+      en: 'Website maintenance and support illustration showing uptime monitoring, updates, and a protective shield',
+      am: 'የድረ-ገጽ ጥገና፣ ዝማኔዎች፣ የሥራ ሰዓት ክትትል እና የደህንነት ጋሻን የሚያሳይ ምስል',
+    },
+  },
+] as const;
 
 function ServiceFeatures({ skey }: { skey: string }) {
   const t = useTranslations(`services.items.${skey}`);
@@ -75,7 +124,7 @@ function ServiceFeatures({ skey }: { skey: string }) {
   );
 }
 
-function ServiceSection({ service, index }: { service: typeof services[0]; index: number }) {
+function ServiceSection({ service, index }: { service: (typeof services)[number]; index: number }) {
   const t = useTranslations(`services.items.${service.key}`);
   const locale = useLocale();
   const isAm = locale === 'am';
@@ -112,50 +161,16 @@ function ServiceSection({ service, index }: { service: typeof services[0]; index
 
           {/* Visual card */}
           <ScrollReveal delay={100} className="service-section-visual">
-            <div
-              className="service-visual-card"
-              style={{
-                borderRadius: 'var(--radius-2xl)',
-                padding: '3rem',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                minHeight: '280px',
-                position: 'relative',
-                overflow: 'hidden',
-              }}
-            >
-              {/* Brand grid pattern overlay */}
-              <div
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  backgroundImage:
-                    'linear-gradient(to right, rgba(15, 45, 107, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 45, 107, 0.06) 1px, transparent 1px)',
-                  backgroundSize: '24px 24px',
-                  pointerEvents: 'none',
-                }}
+            <div className="service-visual-card service-illustration-card">
+              <Image
+                src={service.image}
+                alt={isAm ? service.alt.am : service.alt.en}
+                width={800}
+                height={540}
+                loading="lazy"
+                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 48vw, 600px"
+                className="service-illustration-img"
               />
-              <div
-                style={{
-                  position: 'relative',
-                  zIndex: 1,
-                  width: '108px',
-                  height: '108px',
-                  borderRadius: '1.5rem',
-                  background: 'var(--bg-gold-soft)',
-                  border: '2px solid var(--border-highlight)',
-                  color: 'var(--brand-primary)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <ServiceIcon serviceId={service.id} size={52} />
-              </div>
-              {/* Decorative brand rings */}
-              <div style={{ position: 'absolute', width: '220px', height: '220px', borderRadius: '50%', border: '2px solid rgba(217, 119, 6, 0.18)', top: '-60px', right: '-60px' }} />
-              <div style={{ position: 'absolute', width: '150px', height: '150px', borderRadius: '50%', border: '1.5px dashed rgba(15, 45, 107, 0.22)', bottom: '-40px', left: '-40px' }} />
             </div>
           </ScrollReveal>
         </div>

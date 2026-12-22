@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540" fill="none">
+  <defs>
+    <linearGradient id="sup-bg" x1="0" y1="0" x2="800" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F2D6B" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="shield-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F2D6B"/>
+      <stop offset="100%" stop-color="#1E40AF"/>
+    </linearGradient>
+    <filter id="sup-shadow" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#071428" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <rect x="64" y="64" width="672" height="412" rx="32" fill="url(#sup-bg)" stroke="#0F2D6B" stroke-opacity="0.1"/>
+  <circle cx="654" cy="140" r="78" fill="#F59E0B" fill-opacity="0.18"/>
+  <circle cx="152" cy="396" r="82" fill="#0F2D6B" fill-opacity="0.14"/>
+
+  <!-- Main system status window -->
+  <g filter="url(#sup-shadow)">
+    <rect x="112" y="102" width="496" height="336" rx="22" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+
+    <!-- Window top bar -->
+    <rect x="112" y="102" width="496" height="40" rx="22" fill="#0F2D6B"/>
+    <rect x="112" y="122" width="496" height="20" fill="#0F2D6B"/>
+    <circle cx="140" cy="122" r="5" fill="#FBBF24"/>
+    <circle cx="158" cy="122" r="5" fill="#94A3B8"/>
+    <circle cx="176" cy="122" r="5" fill="#475569"/>
+    <rect x="210" y="117" width="132" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.25"/>
+
+    <!-- Uptime pulse monitor card -->
+    <rect x="142" y="164" width="436" height="84" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <rect x="164" y="182" width="96" height="7" rx="3.5" fill="#64748B"/>
+    <text x="164" y="220" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="26" font-weight="800" fill="#0F2D6B">99.9%</text>
+    <path d="M294 206 H338 L352 184 L368 228 L384 196 L396 212 L410 206 H456 L470 190 L482 220 L494 206 H554" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Status checklist rows -->
+    <rect x="142" y="266" width="436" height="44" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <circle cx="170" cy="288" r="11" fill="#FEF3C7"/>
+    <path d="M165 288 L168.5 291.5 L175 284.5" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="196" y="284" width="168" height="8" rx="4" fill="#0F2D6B"/>
+    <rect x="492" y="279" width="66" height="18" rx="9" fill="#0F2D6B"/>
+
+    <rect x="142" y="320" width="436" height="44" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <circle cx="170" cy="342" r="11" fill="#DBEAFE"/>
+    <path d="M165 342 L168.5 345.5 L175 338.5" stroke="#0F2D6B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="196" y="338" width="194" height="8" rx="4" fill="#0F2D6B"/>
+    <rect x="492" y="333" width="66" height="18" rx="9" fill="#FEF3C7"/>
+
+    <rect x="142" y="374" width="436" height="44" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <circle cx="170" cy="396" r="11" fill="#FEF3C7"/>
+    <path d="M165 396 L168.5 399.5 L175 392.5" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="196" y="392" width="144" height="8" rx="4" fill="#0F2D6B"/>
+    <rect x="492" y="387" width="66" height="18" rx="9" fill="#DBEAFE"/>
+  </g>
+
+  <!-- Floating protective shield badge -->
+  <g filter="url(#sup-shadow)">
+    <path d="M624 196 L696 224 V288 C696 336 660 368 624 382 C588 368 552 336 552 288 V224 Z" fill="url(#shield-grad)" stroke="#FBBF24" stroke-width="4"/>
+    <path d="M598 286 L616 304 L652 266" stroke="#FBBF24" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Floating sync chip -->
+  <g filter="url(#sup-shadow)">
+    <circle cx="116" cy="242" r="34" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/>
+    <path d="M102 238 A15 15 0 0 1 129 234" stroke="#0F2D6B" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M129 225 V235 H119" stroke="#0F2D6B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M130 246 A15 15 0 0 1 103 250" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M103 259 V249 H113" stroke="#D97706" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
