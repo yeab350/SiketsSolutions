@@ -64,14 +64,14 @@
     "title": "ቡድናችንን ይወቁ",
     "subtitle": "በአዲስ አበባ የሚገኙ፤ 4 የሶፍትዌር ኢንጂነሪንግ እና 4 የኮምፒውተር ሳይንስ ባለሙያዎች።",
     "members": [
-      {"name": "Hasset Meseret", "role": "የቡድን አባል", "responsibility": "Project Manager"},
-      {"name": "Arsema Ketema", "role": "የቡድን አባል"},
-      {"name": "Fasika Lemma", "role": "የቡድን አባል", "responsibility": "Technical Lead"},
-      {"name": "Noah Samuel", "role": "የቡድን አባል"},
-      {"name": "Redeat Ephrem", "role": "የቡድን አባል", "responsibility": "Business Lead"},
-      {"name": "Fenet Desta", "role": "የቡድን አባል"},
-      {"name": "Yeab Tsegaye", "role": "የቡድን አባል", "responsibility": "Finance Manager"},
-      {"name": "Stefan Stefanian", "role": "የቡድን አባል"}
+      {"id": "hasset", "name": "ሐሴት መሠረት", "role": "የቡድን አባል", "responsibility": "የፕሮጀክት ሥራ አስኪያጅ"},
+      {"id": "arsema", "name": "አርሴማ ከተማ", "role": "የቡድን አባል"},
+      {"id": "fasika", "name": "ፋሲካ ለማ", "role": "የቡድን አባል", "responsibility": "የቴክኒክ መሪ"},
+      {"id": "noah", "name": "ኖህ ሳሙኤል", "role": "የቡድን አባል"},
+      {"id": "redeat", "name": "ረድኤት ኤፍሬም", "role": "የቡድን አባል", "responsibility": "የቢዝነስ መሪ"},
+      {"id": "fenet", "name": "ፈነት ደስታ", "role": "የቡድን አባል"},
+      {"id": "yeab", "name": "የአብ ፀጋዬ", "role": "የቡድን አባል", "responsibility": "የፋይናንስ ሥራ አስኪያጅ"},
+      {"id": "stefan", "name": "ስቴፋን ስቴፋኒያን", "role": "የቡድን አባል"}
     ]
   },
   "howWeWork": {

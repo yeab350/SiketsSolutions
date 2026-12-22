@@ -6,26 +6,27 @@ import type { CSSProperties } from 'react';
 import Image from 'next/image';
 
 const TEAM_PHOTOS: Record<string, { src: string; objectPosition: string }> = {
-  'Hasset Meseret': { src: '/Images/Hasset.JPG', objectPosition: '50% 52%' },
-  'Arsema Ketema': { src: '/Images/Arsema.JPG', objectPosition: '46% 38%' },
-  'Noah Samuel': { src: '/Images/Noah.jpeg', objectPosition: '50% 35%' },
-  'Redeat Ephrem': { src: '/Images/Redeat.jpg', objectPosition: '48% 40%' },
-  'Yeab Tsegaye': { src: '/Images/Yeab.jpg', objectPosition: '50% 38%' },
-  'Stefan Stefanian': { src: '/Images/Stef.jpg', objectPosition: '50% 36%' },
+  hasset: { src: '/Images/Hasset.JPG', objectPosition: '50% 52%' },
+  arsema: { src: '/Images/Arsema.JPG', objectPosition: '46% 38%' },
+  noah: { src: '/Images/Noah.jpeg', objectPosition: '50% 35%' },
+  redeat: { src: '/Images/Redeat.jpg', objectPosition: '48% 40%' },
+  yeab: { src: '/Images/Yeab.jpg', objectPosition: '50% 38%' },
+  stefan: { src: '/Images/Stef.jpg', objectPosition: '50% 36%' },
 };
 
 interface TeamAvatarProps {
+  id: string;
   name: string;
   size: number;
   fontSize?: string;
   style?: CSSProperties;
 }
 
-export default function TeamAvatar({ name, size, fontSize = '1rem', style }: TeamAvatarProps) {
-  const photo = TEAM_PHOTOS[name];
+export default function TeamAvatar({ id, name, size, fontSize = '1rem', style }: TeamAvatarProps) {
+  const photo = TEAM_PHOTOS[id];
   const initials = name
     .split(/\s+/)
-    .map((part) => part[0])
+    .map((part) => [...part][0] ?? '')
     .join('')
     .toUpperCase();
 

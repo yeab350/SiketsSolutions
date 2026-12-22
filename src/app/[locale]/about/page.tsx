@@ -54,6 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function TeamMemberCard({ index }: { index: number }) {
   const t = useTranslations('team');
   const member = t.raw(`members.${index}`) as {
+    id: string;
     name: string;
     role: string;
     responsibility?: string;
@@ -71,6 +72,7 @@ function TeamMemberCard({ index }: { index: number }) {
         }}
       >
         <TeamAvatar
+          id={member.id}
           name={member.name}
           size={88}
           fontSize="1.6rem"

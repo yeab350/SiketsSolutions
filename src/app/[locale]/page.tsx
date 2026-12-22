@@ -156,7 +156,7 @@ function HomePageContent() {
     tags: string[];
     liveUrl?: string;
   }>;
-  const teamMembers = t.raw('team.members') as Array<{ name: string; role: string }>;
+  const teamMembers = t.raw('team.members') as Array<{ id: string; name: string; role: string }>;
 
   return (
     <>
@@ -346,8 +346,9 @@ function HomePageContent() {
                     }}
                   >
                     {teamMembers.map((member) => (
-                      <StaggerItem key={member.name} className="team-avatar-card" style={{ textAlign: 'center' }}>
+                      <StaggerItem key={member.id} className="team-avatar-card" style={{ textAlign: 'center' }}>
                         <TeamAvatar
+                          id={member.id}
                           name={member.name}
                           size={64}
                           style={{ margin: '0 auto 0.5rem' }}

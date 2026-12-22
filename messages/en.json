@@ -93,14 +93,14 @@
     "title": "Meet the Team",
     "subtitle": "Based in Addis Ababa: 4 Software Engineering and 4 Computer Science specialists.",
     "members": [
-      {"name": "Hasset Meseret", "role": "Team Member", "responsibility": "Project Manager"},
-      {"name": "Arsema Ketema", "role": "Team Member"},
-      {"name": "Fasika Lemma", "role": "Team Member", "responsibility": "Technical Lead"},
-      {"name": "Noah Samuel", "role": "Team Member"},
-      {"name": "Redeat Ephrem", "role": "Team Member", "responsibility": "Business Lead"},
-      {"name": "Fenet Desta", "role": "Team Member"},
-      {"name": "Yeab Tsegaye", "role": "Team Member", "responsibility": "Finance Manager"},
-      {"name": "Stefan Stefanian", "role": "Team Member"}
+      {"id": "hasset", "name": "Hasset Meseret", "role": "Team Member", "responsibility": "Project Manager"},
+      {"id": "arsema", "name": "Arsema Ketema", "role": "Team Member"},
+      {"id": "fasika", "name": "Fasika Lemma", "role": "Team Member", "responsibility": "Technical Lead"},
+      {"id": "noah", "name": "Noah Samuel", "role": "Team Member"},
+      {"id": "redeat", "name": "Redeat Ephrem", "role": "Team Member", "responsibility": "Business Lead"},
+      {"id": "fenet", "name": "Fenet Desta", "role": "Team Member"},
+      {"id": "yeab", "name": "Yeab Tsegaye", "role": "Team Member", "responsibility": "Finance Manager"},
+      {"id": "stefan", "name": "Stefan Stefanian", "role": "Team Member"}
     ]
   },
   "howWeWork": {
