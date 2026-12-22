@@ -10,7 +10,7 @@ import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
 import ScrollReveal from '@/components/ScrollReveal';
 import SocialLinks from '@/components/SocialLinks';
-import { SITE_EMAIL, SITE_PHONE, SITE_PHONE_HREF } from '@/lib/site';
+import { SITE_EMAIL, SITE_PHONES } from '@/lib/site';
 
 const MAILTO_FALLBACK = `mailto:${SITE_EMAIL}?subject=Contact%20Siket%20Solutions`;
 
@@ -300,19 +300,21 @@ export default function ContactPage() {
                       </div>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                      <div className="icon-box" style={{ width: '44px', height: '44px' }}>
-                        <Phone size={20} aria-hidden="true" />
-                      </div>
-                      <div>
-                        <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                          {t('form.phone')}
+                    {SITE_PHONES.map((phone) => (
+                      <div key={phone.href} style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                        <div className="icon-box" style={{ width: '44px', height: '44px' }}>
+                          <Phone size={20} aria-hidden="true" />
                         </div>
-                        <a href={`tel:${SITE_PHONE_HREF}`} style={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '1rem' }}>
-                          {SITE_PHONE}
-                        </a>
+                        <div>
+                          <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                            {t('form.phone')}
+                          </div>
+                          <a href={`tel:${phone.href}`} style={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '1rem' }}>
+                            {phone.display}
+                          </a>
+                        </div>
                       </div>
-                    </div>
+                    ))}
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                       <div className="icon-box" style={{ width: '44px', height: '44px' }}>
