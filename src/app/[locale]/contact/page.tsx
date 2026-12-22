@@ -4,13 +4,13 @@
 import { useState, Suspense, FormEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations, useLocale } from 'next-intl';
-import { CheckCircle2, Loader2, Send, MapPin, Mail } from 'lucide-react';
+import { CheckCircle2, Loader2, Send, MapPin, Mail, Phone } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
 import ScrollReveal from '@/components/ScrollReveal';
 import SocialLinks from '@/components/SocialLinks';
-import { SITE_EMAIL } from '@/lib/site';
+import { SITE_EMAIL, SITE_PHONE, SITE_PHONE_HREF } from '@/lib/site';
 
 const MAILTO_FALLBACK = `mailto:${SITE_EMAIL}?subject=Contact%20Siket%20Solutions`;
 
@@ -296,6 +296,20 @@ export default function ContactPage() {
                         </div>
                         <a href={`mailto:${SITE_EMAIL}`} style={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '1rem' }}>
                           {SITE_EMAIL}
+                        </a>
+                      </div>
+                    </div>
+
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                      <div className="icon-box" style={{ width: '44px', height: '44px' }}>
+                        <Phone size={20} aria-hidden="true" />
+                      </div>
+                      <div>
+                        <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                          {t('form.phone')}
+                        </div>
+                        <a href={`tel:${SITE_PHONE_HREF}`} style={{ color: 'var(--brand-primary)', fontWeight: 700, fontSize: '1rem' }}>
+                          {SITE_PHONE}
                         </a>
                       </div>
                     </div>

@@ -24,6 +24,7 @@ import {
   OG_IMAGE,
   SITE_EMAIL,
   SITE_NAME,
+  SITE_PHONE_HREF,
   SITE_URL,
   SOCIAL_LINKS,
   siteName,
@@ -72,6 +73,7 @@ function homeJsonLd(locale: string) {
           ? 'ስኬት ሶሉሽንስ በአዲስ አበባ ድረ-ገጽ ዲዛይን፣ ድር እና ሞባይል አፕ፣ Google Business Profile አስተዳደር፣ አካባቢያዊ SEO እና ትንታኔ የሚያቀርብ ቡድን ነው።'
           : 'Siket Solutions is an Addis Ababa studio for website design, web and mobile apps, Google Business Profile management, local SEO and analytics.',
         email: SITE_EMAIL,
+        telephone: SITE_PHONE_HREF,
         address: {
           '@type': 'PostalAddress',
           addressLocality: isAm ? 'አዲስ አበባ' : 'Addis Ababa',

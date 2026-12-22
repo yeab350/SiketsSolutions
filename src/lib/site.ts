@@ -5,6 +5,8 @@ const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://siketsol
 
 export const SITE_URL = rawSiteUrl.replace(/\/+$/, '');
 export const SITE_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || 'info@siketsolutions.com';
+export const SITE_PHONE = '+251 900 678 770';
+export const SITE_PHONE_HREF = '+251900678770';
 export const GOOGLE_BUSINESS_PROFILE_URL =
   process.env.NEXT_PUBLIC_GOOGLE_BUSINESS_PROFILE_URL?.trim() || '';
 

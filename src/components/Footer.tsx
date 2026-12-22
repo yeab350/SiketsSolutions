@@ -11,8 +11,8 @@
 
 import { Link, useRouter, usePathname } from '@/i18n/navigation';
 import { useLocale, useTranslations } from 'next-intl';
-import { Mail, MapPin } from 'lucide-react';
-import { SITE_EMAIL } from '@/lib/site';
+import { Mail, MapPin, Phone } from 'lucide-react';
+import { SITE_EMAIL, SITE_PHONE, SITE_PHONE_HREF } from '@/lib/site';
 import Logo from './Logo';
 import SocialLinks from './SocialLinks';
 
@@ -86,6 +86,15 @@ export default function Footer() {
                   </a>
                 </li>
               )}
+              <li>
+                <a
+                  href={`tel:${SITE_PHONE_HREF}`}
+                  className="footer-link footer-meta-item"
+                >
+                  <Phone size={15} className="footer-icon" aria-hidden="true" />
+                  <span>{SITE_PHONE}</span>
+                </a>
+              </li>
               <li className="footer-meta-item">
                 <MapPin size={15} className="footer-icon" aria-hidden="true" />
                 <span>{locale === 'am' ? 'አዲስ አበባ፣ ኢትዮጵያ' : 'Addis Ababa, Ethiopia'}</span>
