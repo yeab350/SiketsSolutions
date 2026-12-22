@@ -94,11 +94,11 @@
     "subtitle": "Based in Addis Ababa: 4 Software Engineering and 4 Computer Science specialists.",
     "members": [
       {"id": "hasset", "name": "Hasset Meseret", "role": "Team Member", "responsibility": "Project Manager"},
-      {"id": "arsema", "name": "Arsema Ketema", "role": "Team Member"},
+      {"id": "arsema", "name": "Arsema Ketema", "role": "Team Member", "responsibility": "Operations Lead"},
       {"id": "fasika", "name": "Fasika Lemma", "role": "Team Member", "responsibility": "Technical Lead"},
       {"id": "noah", "name": "Noah Samuel", "role": "Team Member", "responsibility": "Social Media Manager"},
       {"id": "redeat", "name": "Redeat Ephrem", "role": "Team Member", "responsibility": "Business Lead"},
-      {"id": "fenet", "name": "Fenet Desta", "role": "Team Member"},
+      {"id": "fenet", "name": "Fenet Desta", "role": "Team Member", "responsibility": "Brand Designer"},
       {"id": "yeab", "name": "Yeab Tsegaye", "role": "Team Member", "responsibility": "Finance Manager"},
       {"id": "stefan", "name": "Stefan Stefanian", "role": "Team Member", "responsibility": "UI/UX Designer"}
     ]
