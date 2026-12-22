@@ -9,7 +9,8 @@ import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
 import ScrollReveal from '@/components/ScrollReveal';
 import ProjectCard from '@/components/home/ProjectCard';
-import { localeAlternates, siteName } from '@/lib/site';
+import { localeAlternates, OG_IMAGE, siteName } from '@/lib/site';
+import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -32,6 +33,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       siteName: siteName(locale),
       url: `/${locale}/portfolio`,
+      images: [OG_IMAGE],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: brandedTitle,
+      description,
+      images: [OG_IMAGE],
     },
     alternates: localeAlternates('/portfolio', locale),
   };
@@ -44,7 +52,12 @@ const projectMobileScreenshots = ['/projects/hair-booking-phone.jpg', '/projects
 export default async function PortfolioPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <PortfolioPageContent />;
+  return (
+    <>
+      <BreadcrumbJsonLd locale={locale} path="/portfolio" name={locale === 'am' ? 'ሥራዎቻችን' : 'Portfolio'} />
+      <PortfolioPageContent />
+    </>
+  );
 }
 
 function PortfolioPageContent() {
@@ -73,6 +86,7 @@ function PortfolioPageContent() {
         {/* Portfolio grid */}
         <section className="section">
           <div className="container-wide">
+            <h2 className="sr-only">{t('title')}</h2>
             <div
               style={{
                 display: 'grid',

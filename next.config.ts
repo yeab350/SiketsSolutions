@@ -24,6 +24,23 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  // Redirect old Vercel domain permanently to the canonical domain
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'siketssolutions.vercel.app',
+          },
+        ],
+        destination: 'https://siketsolutions.com/:path*',
+        permanent: true,
+      },
+    ];
+  },
+
   // Security headers
   async headers() {
     return [

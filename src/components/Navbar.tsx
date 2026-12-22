@@ -79,7 +79,7 @@ export default function Navbar() {
         <div className="container-wide">
           <div className="navbar-inner">
             {/* Logo: ~180px wide on desktop, S mark only on very small screens */}
-            <Link href="/" aria-label="Siket Solutions — Home" style={{ display: 'inline-flex', alignItems: 'center', flexShrink: 0 }}>
+            <Link href="/" aria-label="Siket Solutions home" style={{ display: 'inline-flex', alignItems: 'center', flexShrink: 0 }}>
               <Logo className="nav-logo-full" style={{ width: '180px', height: 'auto' }} />
               <Logo className="nav-logo-mark" full={false} style={{ height: '34px', width: 'auto' }} />
             </Link>

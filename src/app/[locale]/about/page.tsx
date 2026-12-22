@@ -16,7 +16,9 @@ import Footer from '@/components/Footer';
 import PageHero from '@/components/PageHero';
 import ScrollReveal from '@/components/ScrollReveal';
 import CountUpNumber from '@/components/CountUpNumber';
-import { localeAlternates, siteName } from '@/lib/site';
+import { localeAlternates, OG_IMAGE, siteName } from '@/lib/site';
+import TeamAvatar from '@/components/TeamAvatar';
+import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -24,20 +26,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const seo = await getTranslations({ locale, namespace: 'seo' });
   const isAm = locale === 'am';
-  const title = isAm ? 'ታሪካችን' : 'Our Story';
-  const brandedTitle = `${title} | ${siteName(locale)}`;
+  const title = seo('aboutTitle');
   const description = seo('aboutDescription');
   return {
-    title,
+    title: { absolute: title },
     description,
     openGraph: {
       type: 'website',
       locale: isAm ? 'am_ET' : 'en_US',
       alternateLocale: isAm ? ['en_US'] : ['am_ET'],
-      title: brandedTitle,
+      title,
       description,
       siteName: siteName(locale),
       url: `/${locale}/about`,
+      images: [OG_IMAGE],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [OG_IMAGE],
     },
     alternates: localeAlternates('/about', locale),
   };
@@ -50,7 +58,6 @@ function TeamMemberCard({ index }: { index: number }) {
     role: string;
     responsibility?: string;
   };
-  const initials = member.name.split(/\s+/).map((part) => part[0]).join('').toUpperCase();
 
   return (
     <ScrollReveal delay={index * 50}>
@@ -63,28 +70,15 @@ function TeamMemberCard({ index }: { index: number }) {
           borderRadius: 'var(--radius-xl)',
         }}
       >
-        <div
-          aria-hidden="true"
-          className="team-avatar-badge"
+        <TeamAvatar
+          name={member.name}
+          size={88}
+          fontSize="1.6rem"
           style={{
-            width: '88px',
-            height: '88px',
-            aspectRatio: '1',
-            borderRadius: '50%',
-            background: 'linear-gradient(145deg, #0F2D6B, #173D80)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: '#FBBF24',
-            fontSize: '1.6rem',
-            fontWeight: 800,
             margin: '0 auto 1.25rem',
-            border: '2px solid #D97706',
             boxShadow: '0 8px 20px rgba(15, 45, 107, 0.2)',
           }}
-        >
-          {initials}
-        </div>
+        />
 
         <h3
           style={{
@@ -179,7 +173,12 @@ function TeamSection() {
 export default async function AboutPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <AboutPageContent />;
+  return (
+    <>
+      <BreadcrumbJsonLd locale={locale} path="/about" name={locale === 'am' ? 'ስለ እኛ' : 'About'} />
+      <AboutPageContent />
+    </>
+  );
 }
 
 function AboutPageContent() {

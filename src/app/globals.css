@@ -1092,6 +1092,39 @@ section[id] {
   display: inline-block;
 }
 
+/* Service section alternating grid — stacks consistently (title -> visual) on mobile */
+.service-section-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem;
+  align-items: center;
+}
+
+.service-section-grid.is-reversed .service-section-content {
+  order: 2;
+}
+
+.service-section-grid.is-reversed .service-section-visual {
+  order: 1;
+}
+
+@media (max-width: 768px) {
+  .service-section-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .service-section-grid .service-section-content,
+  .service-section-grid.is-reversed .service-section-content {
+    order: 1;
+  }
+
+  .service-section-grid .service-section-visual,
+  .service-section-grid.is-reversed .service-section-visual {
+    order: 2;
+  }
+}
+
 /* Service visual cards with clean light/dark adaptation */
 .service-visual-card {
   background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);

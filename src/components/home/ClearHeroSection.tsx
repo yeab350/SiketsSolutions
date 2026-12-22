@@ -35,6 +35,9 @@ export default function ClearHeroSection({ subtitle }: HeroSectionProps) {
     if (prefersReduced || !finePointer) return;
 
     let rafId = 0;
+    const moveTransition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)';
+    const leaveTransition = 'transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)';
+
     const handleMove = (e: MouseEvent) => {
       const rect = section.getBoundingClientRect();
       const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2; // -1 to 1
@@ -43,9 +46,11 @@ export default function ClearHeroSection({ subtitle }: HeroSectionProps) {
       cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
         if (swooshRef.current) {
+          swooshRef.current.style.transition = moveTransition;
           swooshRef.current.style.transform = `translate3d(${(nx * 10).toFixed(1)}px, ${(ny * 8).toFixed(1)}px, 0)`;
         }
         if (circleRef.current) {
+          circleRef.current.style.transition = moveTransition;
           circleRef.current.style.transform = `translate3d(${(nx * -12).toFixed(1)}px, ${(ny * -10).toFixed(1)}px, 0)`;
         }
       });
@@ -53,8 +58,14 @@ export default function ClearHeroSection({ subtitle }: HeroSectionProps) {
 
     const handleLeave = () => {
       cancelAnimationFrame(rafId);
-      if (swooshRef.current) swooshRef.current.style.transform = 'translate3d(0, 0, 0)';
-      if (circleRef.current) circleRef.current.style.transform = 'translate3d(0, 0, 0)';
+      if (swooshRef.current) {
+        swooshRef.current.style.transition = leaveTransition;
+        swooshRef.current.style.transform = 'translate3d(0, 0, 0)';
+      }
+      if (circleRef.current) {
+        circleRef.current.style.transition = leaveTransition;
+        circleRef.current.style.transform = 'translate3d(0, 0, 0)';
+      }
     };
 
     section.addEventListener('mousemove', handleMove, { passive: true });
@@ -102,7 +113,7 @@ export default function ClearHeroSection({ subtitle }: HeroSectionProps) {
           height: '96%',
           pointerEvents: 'none',
           zIndex: 0,
-          transition: 'none',
+          transition: 'transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)',
           maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
           WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
         }}
@@ -232,6 +243,7 @@ export default function ClearHeroSection({ subtitle }: HeroSectionProps) {
                 top: '0%',
                 left: '2%',
                 pointerEvents: 'none',
+                transition: 'transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)',
                 zIndex: 0,
               }}
             />

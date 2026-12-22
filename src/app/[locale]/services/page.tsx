@@ -17,25 +17,35 @@ import PageHero from '@/components/PageHero';
 import ScrollReveal from '@/components/ScrollReveal';
 import CtaBannerCard from '@/components/home/CtaBannerCard';
 import { ServiceIcon } from '@/components/ServiceIcon';
-import { localeAlternates, siteName } from '@/lib/site';
+import { localeAlternates, OG_IMAGE, siteName } from '@/lib/site';
+import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd';
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'services' });
   const seo = await getTranslations({ locale, namespace: 'seo' });
+  const title = seo('servicesTitle');
+  const brandedTitle = `${title} | ${siteName(locale)}`;
+  const description = seo('servicesDescription');
   return {
-    title: t('title'),
-    description: seo('servicesDescription'),
+    title,
+    description,
     openGraph: {
       type: 'website',
       locale: locale === 'am' ? 'am_ET' : 'en_US',
       alternateLocale: locale === 'am' ? ['en_US'] : ['am_ET'],
-      title: `${t('title')} | ${siteName(locale)}`,
-      description: seo('servicesDescription'),
+      title: brandedTitle,
+      description,
       siteName: siteName(locale),
       url: `/${locale}/services`,
+      images: [OG_IMAGE],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: brandedTitle,
+      description,
+      images: [OG_IMAGE],
     },
     alternates: localeAlternates('/services', locale),
   };
@@ -77,14 +87,9 @@ function ServiceSection({ service, index }: { service: typeof services[0]; index
       className={isEven ? 'section' : 'section section-soft'}
     >
       <div className="container-wide">
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-          gap: '3rem',
-          alignItems: 'center',
-        }}>
+        <div className={`service-section-grid${isEven ? '' : ' is-reversed'}`}>
           {/* Content */}
-          <ScrollReveal style={{ order: isEven ? 1 : 2 }}>
+          <ScrollReveal className="service-section-content">
             <div>
               <div className="icon-box" style={{ width: '58px', height: '58px', marginBottom: '1.25rem' }}>
                 <ServiceIcon serviceId={service.id} size={26} />
@@ -106,7 +111,7 @@ function ServiceSection({ service, index }: { service: typeof services[0]; index
           </ScrollReveal>
 
           {/* Visual card */}
-          <ScrollReveal delay={100} style={{ order: isEven ? 2 : 1 }}>
+          <ScrollReveal delay={100} className="service-section-visual">
             <div
               className="service-visual-card"
               style={{
@@ -162,7 +167,12 @@ function ServiceSection({ service, index }: { service: typeof services[0]; index
 export default async function ServicesPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <ServicesPageContent />;
+  return (
+    <>
+      <BreadcrumbJsonLd locale={locale} path="/services" name={locale === 'am' ? 'አገልግሎቶቻችን' : 'Services'} />
+      <ServicesPageContent />
+    </>
+  );
 }
 
 function ServicesPageContent() {

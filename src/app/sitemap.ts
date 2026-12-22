@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       languages: {
         en: `${BASE_URL}/en${page}`,
         am: `${BASE_URL}/am${page}`,
+        'x-default': `${BASE_URL}/en${page}`,
       },
     };
 
@@ -26,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         url: `${BASE_URL}/${locale}${page}`,
         lastModified,
         changeFrequency: page === '' ? 'weekly' : 'monthly',
-        priority: page === '' ? (locale === 'en' ? 1.0 : 0.9) : 0.8,
+        priority: page === '' ? 1.0 : 0.8,
         alternates,
       });
     }

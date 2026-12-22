@@ -18,25 +18,99 @@ import ServiceCard from '@/components/home/ServiceCard';
 import ProjectCard from '@/components/home/ProjectCard';
 import HowWeWorkGrid from '@/components/home/HowWeWorkGrid';
 import CtaBannerCard from '@/components/home/CtaBannerCard';
-import { localeAlternates, siteName } from '@/lib/site';
+import {
+  GOOGLE_BUSINESS_PROFILE_URL,
+  localeAlternates,
+  OG_IMAGE,
+  SITE_EMAIL,
+  SITE_NAME,
+  SITE_URL,
+  SOCIAL_LINKS,
+  siteName,
+} from '@/lib/site';
+import TeamAvatar from '@/components/TeamAvatar';
 
 type Props = { params: Promise<{ locale: string }> };
+
+function homeJsonLd(locale: string) {
+  const isAm = locale === 'am';
+  const baseUrl = SITE_URL || 'https://siketsolutions.com';
+  const logoUrl = `${baseUrl}/brand/logo-square.png`;
+  const sameAs = [
+    ...SOCIAL_LINKS.map((item) => item.href),
+    ...(GOOGLE_BUSINESS_PROFILE_URL ? [GOOGLE_BUSINESS_PROFILE_URL] : []),
+  ];
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${baseUrl}/#website`,
+        name: SITE_NAME.en,
+        alternateName: ['Siket Solutions Addis Ababa', SITE_NAME.am],
+        url: `${baseUrl}/`,
+        inLanguage: ['en', 'am'],
+        publisher: {
+          '@id': `${baseUrl}/#organization`,
+        },
+      },
+      {
+        '@type': ['Organization', 'ProfessionalService'],
+        '@id': `${baseUrl}/#organization`,
+        name: SITE_NAME.en,
+        alternateName: ['Siket Solutions Addis Ababa', SITE_NAME.am],
+        url: `${baseUrl}/`,
+        logo: {
+          '@type': 'ImageObject',
+          url: logoUrl,
+          width: 512,
+          height: 512,
+        },
+        image: logoUrl,
+        description: isAm
+          ? 'ስኬት ሶሉሽንስ በአዲስ አበባ ድረ-ገጽ ዲዛይን፣ ድር እና ሞባይል አፕ፣ Google Business Profile አስተዳደር፣ አካባቢያዊ SEO እና ትንታኔ የሚያቀርብ ቡድን ነው።'
+          : 'Siket Solutions is an Addis Ababa studio for website design, web and mobile apps, Google Business Profile management, local SEO and analytics.',
+        email: SITE_EMAIL,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: isAm ? 'አዲስ አበባ' : 'Addis Ababa',
+          addressCountry: 'ET',
+        },
+        areaServed: {
+          '@type': 'Country',
+          name: 'Ethiopia',
+        },
+        availableLanguage: ['English', 'Amharic'],
+        sameAs,
+      },
+    ],
+  };
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const seo = await getTranslations({ locale, namespace: 'seo' });
-  const hero = await getTranslations({ locale, namespace: 'hero' });
+  const title = seo('homeTitle');
+  const description = seo('homeDescription');
   return {
-    title: { absolute: seo('homeTitle') },
-    description: hero('subtitle'),
+    title: { absolute: title },
+    description,
     openGraph: {
       type: 'website',
       locale: locale === 'am' ? 'am_ET' : 'en_US',
       alternateLocale: locale === 'am' ? ['en_US'] : ['am_ET'],
-      title: seo('homeTitle'),
-      description: hero('subtitle'),
+      title,
+      description,
       siteName: siteName(locale),
       url: `/${locale}`,
+      images: [OG_IMAGE],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [OG_IMAGE],
     },
     alternates: localeAlternates('/', locale),
   };
@@ -45,7 +119,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <HomePageContent />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd(locale)) }}
+      />
+      <HomePageContent />
+    </>
+  );
 }
 
 function HomePageContent() {
@@ -263,35 +345,18 @@ function HomePageContent() {
                       margin: '0 auto',
                     }}
                   >
-                    {teamMembers.map((member) => {
-                      const initials = member.name.split(/\s+/).map((part) => part[0]).join('').toUpperCase();
-                      return (
-                        <StaggerItem key={member.name} className="team-avatar-card" style={{ textAlign: 'center' }}>
-                          <div
-                            aria-hidden="true"
-                            className="team-avatar-badge"
-                            style={{
-                              width: '64px',
-                              height: '64px',
-                              aspectRatio: '1',
-                              borderRadius: '50%',
-                              background: 'linear-gradient(145deg, #0F2D6B, #173D80)',
-                              border: '2px solid #D97706',
-                              color: '#FBBF24',
-                              display: 'grid',
-                              placeItems: 'center',
-                              fontWeight: 800,
-                              margin: '0 auto 0.5rem',
-                            }}
-                          >
-                            {initials}
-                          </div>
-                          <span style={{ fontSize: '0.72rem', color: 'var(--text-primary)', fontWeight: 700, display: 'block' }}>
-                            {member.name}
-                          </span>
-                        </StaggerItem>
-                      );
-                    })}
+                    {teamMembers.map((member) => (
+                      <StaggerItem key={member.name} className="team-avatar-card" style={{ textAlign: 'center' }}>
+                        <TeamAvatar
+                          name={member.name}
+                          size={64}
+                          style={{ margin: '0 auto 0.5rem' }}
+                        />
+                        <span style={{ fontSize: '0.72rem', color: 'var(--text-primary)', fontWeight: 700, display: 'block' }}>
+                          {member.name}
+                        </span>
+                      </StaggerItem>
+                    ))}
                   </Stagger>
                   <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
                     <span style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', fontWeight: 600 }}>

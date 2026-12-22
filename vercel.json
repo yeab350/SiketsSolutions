@@ -1,0 +1,31 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.siketsolutions.com"
+        }
+      ],
+      "destination": "https://siketsolutions.com/en",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.siketsolutions.com"
+        }
+      ],
+      "destination": "https://siketsolutions.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "destination": "/en",
+      "permanent": true
+    }
+  ]
+}

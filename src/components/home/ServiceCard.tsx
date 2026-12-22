@@ -150,6 +150,7 @@ export default function ServiceCard({
         <Link
           href={href}
           id={`service-card-${id}`}
+          aria-label={isAm ? `${title} — አገልግሎቱን ይመልከቱ` : `Explore ${title}`}
           style={{
             color: 'var(--brand-primary)',
             fontWeight: '800',

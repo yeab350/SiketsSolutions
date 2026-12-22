@@ -6,9 +6,19 @@
  * - Defaults to English if no match is found
  */
 import createMiddleware from 'next-intl/middleware';
+import { NextResponse, type NextRequest } from 'next/server';
 import { routing } from './i18n/routing';
 
-export default createMiddleware(routing);
+const intlMiddleware = createMiddleware(routing);
+
+export default function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname === '/') {
+    const target = request.nextUrl.clone();
+    target.pathname = '/en';
+    return NextResponse.redirect(target, 308);
+  }
+  return intlMiddleware(request);
+}
 
 export const config = {
   // Match all pathnames except for:

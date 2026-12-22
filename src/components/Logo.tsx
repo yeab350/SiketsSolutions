@@ -41,6 +41,7 @@ export default function Logo({
         style={{ height: '100%', width: 'auto', display: 'block' }}
         fill="none"
       >
+        <title>Siket Solutions</title>
         <g className="siket-logo-mark">
           <g transform={full ? 'scale(0.56)' : undefined}>
             <path

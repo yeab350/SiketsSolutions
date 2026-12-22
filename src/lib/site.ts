@@ -5,6 +5,15 @@ const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://siketsol
 
 export const SITE_URL = rawSiteUrl.replace(/\/+$/, '');
 export const SITE_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || 'siketssolutions@gmail.com';
+export const GOOGLE_BUSINESS_PROFILE_URL =
+  process.env.NEXT_PUBLIC_GOOGLE_BUSINESS_PROFILE_URL?.trim() || '';
+
+export const OG_IMAGE = {
+  url: '/opengraph-image',
+  width: 1200,
+  height: 630,
+  alt: 'Siket Solutions — Your success, built digitally.',
+} as const;
 
 export const SOCIAL_LINKS = [
   {
